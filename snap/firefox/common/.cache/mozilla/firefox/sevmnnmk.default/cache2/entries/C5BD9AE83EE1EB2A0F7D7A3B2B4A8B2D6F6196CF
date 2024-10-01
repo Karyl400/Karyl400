@@ -1,0 +1,692 @@
+* {
+    line-break: strict
+}
+
+body,
+input,
+select,
+textarea,
+button,
+legend {
+    font-weight: normal;
+    font-family: "Segoe UI-Regular-final", "Segoe UI", Segoe, Tahoma, Helvetica, Arial, Sans-Serif;
+    font-size: 12px;
+    line-height: 19px;
+    letter-spacing: .01em;
+    color: #666666
+}
+
+span.requiredstar {
+    font-weight: normal;
+    font-family: "Segoe UI-Regular-final", "Segoe UI", Segoe, Tahoma, Helvetica, Arial, Sans-Serif;
+    font-size: 12px;
+    color: #a80f22
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: normal;
+    font-family: "SegoeUI-Light-final", "Segoe UI Light", "Segoe UI", Segoe, Tahoma, Helvetica, Arial, Sans-Serif;
+    color: #333333;
+    margin: 0 0 0 0;
+    cursor: default
+}
+
+h1 {
+    font-size: 32px;
+    line-height: normal;
+    letter-spacing: -.01em;
+    padding-left: 0px;
+    padding-right: 0px
+}
+
+h2 {
+    font-size: 22px;
+    line-height: normal;
+    letter-spacing: -.01em
+}
+
+h3 {
+    font-size: 13px;
+    line-height: normal;
+    letter-spacing: -.01em
+}
+
+h6 {
+    line-height: normal
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    height: 100%
+}
+
+a,
+.ButtonAsLink {
+    color: #0072C6;
+}
+
+.ButtonAsLink {
+    text-decoration: none
+}
+
+.ButtonAsLink:hover {
+    text-decoration: underline
+}
+
+a:hover {
+    color: #004578;
+}
+
+p {
+    margin: 1ex 0 1ex 0
+}
+
+img {
+    border-style: none
+}
+
+.input_text:focus,
+input.input_text_focus {
+    border-color: #0072C6
+}
+
+.input_text {
+    border-color: #869E9E
+}
+
+input[type="text"],
+input[type="password"],
+input[type="file"],
+textarea {
+    margin: 1px 1px 2px 1px;
+    border: solid 1px #111111;
+    line-height: 19px;
+    height: 21px;
+    width: 250px;
+    padding-left: 8px;
+    padding-right: 8px
+}
+
+input[type="text"]:disabled,
+input[type="password"]:disabled,
+textarea:disabled {
+    color: #a6a6a6;
+    background-color: #f2f7fc;
+    height: 18px;
+}
+
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"] {
+    padding: 0 3px 0 3px;
+    min-width: 100px;
+    height: 30px;
+    overflow: visible
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border: solid 1px #0072C6
+}
+
+
+a.Button-off,
+a.Button,
+a.Button:link,
+a.Button:visited,
+a.Button-focus,
+a.Button-focus:link,
+a.Button-focus:visited,
+a.Button-hover,
+a.Button-hover:link,
+a.Button-hover:visited,
+a.Button-active,
+a.Button-active:link,
+a.Button-active:visited {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 13px;
+    margin: 5px 5px 5px 0px;
+    min-width: 70px;
+    padding: 0 0 0 0
+}
+
+a.Button span,
+a.Button-focus span,
+a.Button-active span {
+    text-align: center;
+    vertical-align: baseline;
+    line-height: 19pt;
+    font-size: 13px;
+    border: 1px solid;
+    margin: 0 0 0 0;
+    padding: 1px 12px 2px 12px;
+    display: block;
+    white-space: nowrap;
+    color: #ffffff;
+    background-color: #0072C6;
+    border-color: #0072C6;
+    margin-top: 6px;
+    margin-bottom: 6px;
+    height: 25px;
+    vertical-align: bottom
+}
+
+a.Button-hover span {
+    text-align: center;
+    vertical-align: baseline;
+    line-height: 19pt;
+    font-size: 13px;
+    border: 1px solid;
+    margin: 0 0 0 0;
+    padding: 1px 12px 2px 12px;
+    display: block;
+    white-space: nowrap;
+    color: #000000;
+    background-color: #cde6f7;
+    border-color: #0072C6;
+    margin-top: 6px;
+    margin-bottom: 6px;
+    height: 25px;
+    vertical-align: bottom
+}
+
+a.Button span,
+a.Button b,
+a.Button i,
+a.Button u {
+    color: #ffffff;
+    background-color: #0072C6;
+    border-color: #0072C6;
+}
+
+a.Button-disabled span,
+span.Button-disabled span,
+span.Button-disabled b,
+span.Button-disabled i,
+span.Button-disabled u,
+span.Button-disabled span,
+span.Button-disabled {
+    color: #636363;
+    background-color: #e0e0e0;
+    border-color: #d5dee2;
+    text-align: center;
+    line-height: 20pt;
+    vertical-align: center;
+    white-space: nowrap;
+    font-size: 13px;
+    border: 1px solid;
+    margin: 6px 6px 6px 0px;
+    padding: 0px;
+    min-width: 70px;
+    height: 25px;
+}
+
+a.Button-off span {
+    text-align: center;
+    vertical-align: baseline;
+    line-height: 19pt;
+    font-size: 13px;
+    border: 1px solid;
+    margin: 0 0 0 0;
+    padding: 1px 12px 2px 12px;
+    display: block;
+    white-space: nowrap;
+    color: #636363;
+    background-color: #e0e0e0;
+    border-color: #d5dee2;
+    margin-top: 6px;
+    margin-bottom: 6px;
+    height: 25px;
+    vertical-align: bottom
+}
+
+.ProgressBarContainer {
+    border: 1px solid #c6dff3;
+    padding: 0px;
+    background-color: #ffffff;
+    height: 16px;
+    margin: 1px 1px 1px 1px;
+}
+
+.ProgressBarFill {
+    padding: 0px;
+    margin: 0px;
+    height: 100%;
+    color: #ffffff;
+    font-size: 9pt;
+    line-height: normal;
+    letter-spacing: .025em;
+    white-space: nowrap
+}
+
+.ProgressBar-Healthy {
+    background-color: #548105
+}
+
+.ProgressBar-Caution {
+    background-color: #ec6b00
+}
+
+.ProgressBar-Urgent {
+    background-color: #e70000
+}
+
+.content {
+    margin: 30px;
+    padding-top: 10px;
+    padding-bottom: 60px;
+    /*margin + footer height*/
+}
+
+.container {
+    min-height: 100%;
+    position: relative;
+}
+
+.subtletext {
+    color: #a6a6a6;
+}
+
+h2.title {
+    margin-bottom: 3px;
+}
+
+.errorClass {
+    color: #B30000;
+}
+
+.padding10 {
+    padding: 10px;
+}
+
+.paddingtop14 {
+    padding-top: 14px;
+}
+
+.padding20 {
+    padding: 20px;
+}
+
+.marginTB20 {
+    margin: 20px 0px;
+}
+
+.lineheight25 {
+    line-height: 25px;
+}
+
+.hidden {
+    display: none
+}
+
+.hideAdditionalDetailsButtonLink {
+    display: none
+}
+
+.updateProgress {
+    display: inline;
+    width: 150px;
+    height: 32px;
+    padding-left: 10px;
+    padding-right: 10px position: absolute;
+}
+
+#LiveCaptchaAudioControlContainer {
+    vertical-align: middle;
+}
+
+.LiveCaptchaAudioPlayerIE {
+    max-height: 44px;
+}
+
+.LiveCaptchaAudioPlayer {
+    max-height: 20px;
+}
+
+.csshInput10 {
+    margin: 1px 1px 2px 1px !important;
+    border-width: 1px !important;
+    line-height: normal;
+    height: 21px;
+    width: 250px !important;
+    padding: 0px 8px 0px 8px !important;
+}
+
+.TOSBody {
+    width: 900px;
+    height: 400px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    padding: 10px;
+    border: 1px solid #a6a6a6;
+}
+
+.valignmiddle {
+    vertical-align: middle;
+}
+
+.radioButtonMoreInformation {
+    visibility: hidden;
+}
+
+.footer .title {
+    color: #666666;
+    height: 30px;
+    background-color: #eaecee
+}
+
+footer:link {
+    color: #666666
+}
+
+.footer a {
+    color: #666666
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+.header .logo {
+    max-height: 100%;
+    height: auto;
+    padding-top: 30px;
+    padding-left: 30px;
+}
+
+.HelpCallout div,
+.HelpCallout td {
+    border: solid 1px #0072C6;
+    background-color: white;
+    border-radius: 4px;
+}
+
+.HelpCallout > table {
+    border: none 0px;
+    background-color: transparent;
+    padding: 0px;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+.HelpCallout td.Close {
+    min-width: 15px;
+    vertical-align: top;
+    padding: 0px;
+    margin: 0px;
+    border-left: none !important;
+}
+
+.HelpCallout td.Close > div {
+    border: none !important;
+    text-align: center;
+    cursor: pointer;
+}
+
+.HelpCallout td.Close > div,
+.HelpCallout td.PosBottom > div,
+.HelpCallout td.PosTop > div,
+.HelpCallout td.PosLeft > div,
+.HelpCallout td.PosRight > div {
+    margin-right: 8px;
+    margin-top: 8px;
+    padding: 0px;
+    width: auto;
+}
+
+.preview-badge-ontitle {
+    top: -23px;
+    padding: 1px 10px 2px 10px;
+    display: none;
+    background-color: transparent;
+    color: #8bc53f;
+    font: bold 9px/9px "Segoe UI";
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+}
+
+.MultigateHeaders {
+    font-weight: normal;
+    font-family: "Segoe UI-Regular-final", "Segoe UI", Segoe, Tahoma, Helvetica, Arial, Sans-Serif;
+    font-size: 15px;
+    line-height: 19px;
+    letter-spacing: .01em;
+    color: #555555;
+}
+
+.MultigateHeadersBold {
+    font-weight: bold;
+    font-family: "Segoe UI-Regular-final", "Segoe UI", Segoe, Tahoma, Helvetica, Arial, Sans-Serif;
+    font-size: 15px;
+    line-height: 19px;
+    letter-spacing: .01em;
+    color: #555555;
+}
+
+.MultigateRadioButton input {
+    padding: 10px;
+    margin-top: 10px
+}
+
+.MultigateRadioTable {
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: #2f2f2f;
+    width: 200px;
+}
+
+.MultigateRadioTd {
+    border-right: 1px solid black;
+    padding: 0px;
+    min-width: 200px
+}
+
+.MultigateRadioTd.Rtl {
+    border-left: 1px solid black;
+    border-right: unset;
+}
+
+.MultigateRadioTr {
+    width: 640px;
+}
+
+.ProgressBarHr {
+    width: 100%;
+}
+
+.tooltip-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, calc(100% + 10px));
+    padding: 3px calc(10px + 1rem) 3px 5px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    z-index: 1;
+}
+
+.tooltip::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: calc(50% - 10px);
+    border-bottom: 10px solid rgba(0, 0, 0, 0.9);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+}
+
+.tooltip-wrapper .tooltip {
+    display: none;
+}
+
+.tooltip-wrapper:hover .tooltip {
+    display: block;
+}
+
+.tooltip-wrapper:focus .tooltip {
+    display: block;
+}
+
+#RepMapChallengeLoading {
+    padding: 36px 96px;
+}
+
+#RepMapAudioPlayControl {
+    cursor: pointer;
+    display: none;
+    padding: 18px 78px;
+}
+
+.action-link {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+/* This class is to be used on elements that should only be announced by the Screen Reader*/
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+@media only screen and (max-width: 500px) {
+
+    /* For mobile devices */
+    .MultigateRadioTable {
+        border-collapse: collapse;
+        border-spacing: 0;
+        color: #2f2f2f;
+        width: 100%;
+    }
+
+    .MultigateRadioTd {
+        border-right: unset;
+        border-bottom: 1px solid black;
+        padding: 0px;
+        min-width: 200px
+    }
+
+        .MultigateRadioTd.Rtl {
+            border-left: unset;
+        }
+
+    .MultigateRadioTr {
+        width: 100%;
+        display: grid;
+    }
+}
+
+@media (-ms-high-contrast : active), (forced-colors: active) {
+    a.Button-focus span {
+        text-align: center;
+        vertical-align: baseline;
+        line-height: 19pt;
+        font-size: 13px;
+        border: 1px solid;
+        margin: 0 0 0 0;
+        padding: 1px 12px 2px 12px;
+        display: block;
+        white-space: nowrap;
+        color: ButtonText;
+        border-color: ButtonText;
+        margin-top: 6px;
+        margin-bottom: 6px;
+        height: 25px;
+        vertical-align: bottom
+    }
+
+    a.Button-hover span {
+        text-align: center;
+        vertical-align: baseline;
+        line-height: 19pt;
+        font-size: 13px;
+        border: 1px solid;
+        margin: 0 0 0 0;
+        padding: 1px 12px 2px 12px;
+        display: block;
+        white-space: nowrap;
+        background-color: highlight;
+        color: ButtonText;
+        border-color: ButtonText;
+        text-decoration: underline;
+        margin-top: 6px;
+        margin-bottom: 6px;
+        height: 25px;
+        vertical-align: bottom
+    }
+
+    a,
+    ButtonAsLink {
+        color: ButtonText;
+        text-decoration: none;
+        background-color: ButtonFace;
+        border-color: ButtonText;
+    }
+
+        a:hover,
+        ButtonAsLink:hover {
+            color: ButtonText;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+    span.Button-disabled {
+        color: GrayText
+    }
+}
+oÑ¤`u      fú{Xfú{XGaþ<fú{X   v    O^partitionKey=%28https%2Cmicrosoftonline.com%29,:https://passwordreset.microsoftonline.com/css/Style.css?v=1342177280 necko:classified 1 strongly-framed 1 security-info FnhllAKWRHGAlo+ESXykKAAAAAAAAAAAwAAAAAAAAEaphjojH6pBabDSgSnsfLHeAAAAAgAAAAAAAAAAAAAAAAAAAAEAOQFmCjImkVxP+7sgiYWmMt8FvcOXmlQiTNWFiWlrbpbqgwAAAAAAAA4DMIIN/zCCDOegAwIBAgIQC0TKKRi9ejl7gq9nUeNWZTANBgkqhkiG9w0BAQsFADBNMQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMScwJQYDVQQDEx5EaWdpQ2VydCBTSEEyIFNlY3VyZSBTZXJ2ZXIgQ0EwHhcNMjQwNTIxMDAwMDAwWhcNMjUwNTIxMjM1OTU5WjBwMQswCQYDVQQGEwJVUzETMBEGA1UECBMKV2FzaGluZ3RvbjEQMA4GA1UEBxMHUmVkbW9uZDEeMBwGA1UEChMVTWljcm9zb2Z0IENvcnBvcmF0aW9uMRowGAYDVQQDExFncmFwaC53aW5kb3dzLm5ldDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAPNeu9Pgs3J+rIyAkKNJkujIZ/joRuWU+iDNy6ZyT7l7+z+/BkWpPzBO8PELefr2staTnY1gqk0zepBrClH2x7Bb/oxZNWZgDRv28YysO5ZUziSh0gXvlGWAdJ2nzLacNeAhit28SKjMgu593UAGwJzKSpG2wiquR73oOykk3t6mrdwt4y9bUc093igF4W80bZlfDiSVRsuhqBXx+s4AdVQ4kVs3ysqYasAKpGlIG8oZh/5EgWteQgQgEHDHnLAgUr2Eb6uNnQj6bd43SwDmKpcxfpUD73lSD9NUit+XFY7fMkyALMlLepa8igV1lHu+J9jhTmRY4fD1WSANuXEYTLECAwEAAaOCCrYwggqyMB8GA1UdIwQYMBaAFA+AYRyCMWHVLyjnjUY4tCzhxtniMB0GA1UdDgQWBBTnoSIXXZgrX0LOczgZbYxDEynzojCCB10GA1UdEQSCB1QwggdQghFncmFwaC53aW5kb3dzLm5ldIISKi5hYWRnLndpbmRvd3MubmV0giUqLmFhZGtkcy5wcGUucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgiUqLmFhZGtkcy5wcmQucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgicqLmFjY2Vzc2NvbnRyb2wuYWFkdHN0My53aW5kb3dzLWludC5uZXSCHyouYWNjZXNzY29udHJvbC53aW5kb3dzLXBwZS5uZXSCGyouYWNjZXNzY29udHJvbC53aW5kb3dzLm5ldIIqKi5hZGxzLmFhZGtkcy5wcGUucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgioqLmFkbHMuYWFka2RzLnByZC5yZXBvcnRpbmcubXNpZGVudGl0eS5jb22CKiouYWR0aS5hYWRrZHMucHBlLnJlcG9ydGluZy5tc2lkZW50aXR5LmNvbYIqKi5hZHRpLmFhZGtkcy5wcmQucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgg0qLmF1dGhhcHAubmV0gg4qLmIyY2xvZ2luLmNvbYISKi5jcGltLndpbmRvd3MubmV0gikqLmQyay5hYWRrZHMucHBlLnJlcG9ydGluZy5tc2lkZW50aXR5LmNvbYIpKi5kMmsuYWFka2RzLnByZC5yZXBvcnRpbmcubXNpZGVudGl0eS5jb22CFSouZ2F0ZXdheS53aW5kb3dzLm5ldIIUKi5sb2dpbi5saXZlLWludC5jb22CECoubG9naW4ubGl2ZS5jb22CFSoubG9naW4ubWljcm9zb2Z0LmNvbYIbKi5sb2dpbi5taWNyb3NvZnRvbmxpbmUuY29tghcqLmxvZ2luLndpbmRvd3MtcHBlLm5ldIIZKi5sb2dpbmNlcnQubWljcm9zb2Z0LmNvbYIbKi5sb2dpbmNlcnQud2luZG93cy1wcGUubmV0giAqLm1pY3Jvc29mdGFpay1pbnQuYXp1cmUtaW50Lm5ldIIYKi5taWNyb3NvZnRhaWsuYXp1cmUubmV0ghgqLnB0LmFhZGcubXNpZGVudGl0eS5jb22CFyouci5sb2dpbi5taWNyb3NvZnQuY29tgh0qLnIubG9naW4ubWljcm9zb2Z0b25saW5lLmNvbYIbKi5yLnByZC5hYWRnLm1zaWRlbnRpdHkuY29tghEqLndpbmRvd3MtcHBlLm5ldIIhYWFkY2RuLnByaXZhdGVsaW5rLm1zaWRlbnRpdHkuY29tgidhYWRjZG5pbWFnZXMucHJpdmF0ZWxpbmsubXNpZGVudGl0eS5jb22CEGFhZGcud2luZG93cy5uZXSCFmFhZGd2Ni5wcGUud2luZG93cy5uZXSCEmFhZGd2Ni53aW5kb3dzLm5ldIIlYWNjZXNzY29udHJvbC5hYWR0c3QzLndpbmRvd3MtaW50Lm5ldIIXYXBpLnBhc3N3b3JkLmNjc2N0cC5jb22CJWFwaS5wYXNzd29yZHJlc2V0Lm1pY3Jvc29mdG9ubGluZS5jb22CImF1dG9sb2dvbi5taWNyb3NvZnRhenVyZWFkLXNzby5jb22CJmNsaWVudGNvbmZpZy5taWNyb3NvZnRvbmxpbmUtcC1pbnQubmV0giJjbGllbnRjb25maWcubWljcm9zb2Z0b25saW5lLXAubmV0gh5kaXJlY3Rvcnlwcm94eS5wcGUud2luZG93cy5uZXSCGmRpcmVjdG9yeXByb3h5LndpbmRvd3MubmV0ghpnYXRld2F5Zm9ya2luZy53aW5kb3dzLm5ldIIVZ3JhcGgucHBlLndpbmRvd3MubmV0ghJsb2dpbi5saXZlLWludC5jb22CDmxvZ2luLmxpdmUuY29tghdsb2dpbi5taWNyb3NvZnQtcHBlLmNvbYITbG9naW4ubWljcm9zb2Z0LmNvbYIbbG9naW4ubWljcm9zb2Z0b25saW5lLXAuY29tghlsb2dpbi5taWNyb3NvZnRvbmxpbmUuY29tghFsb2dpbi53aW5kb3dzLm5ldIIdbG9naW5jZXJ0Lm1pY3Jvc29mdG9ubGluZS5jb22CHm1pY3Jvc29mdGFpay1pbnQuYXp1cmUtaW50Lm5ldIIWbWljcm9zb2Z0YWlrLmF6dXJlLm5ldIIfbmV4dXMubWljcm9zb2Z0b25saW5lLXAtaW50LmNvbYIbbmV4dXMubWljcm9zb2Z0b25saW5lLXAuY29tghZuZXh1cy5wYXNzcG9ydC1pbnQuY29tghNwYXNzd29yZC5jY3NjdHAuY29tgi1wYXNzd29yZHJlc2V0LmFjdGl2ZWRpcmVjdG9yeS53aW5kb3dzYXp1cmUudXOCIXBhc3N3b3JkcmVzZXQubWljcm9zb2Z0b25saW5lLmNvbYIlcHBlLmFhZGNkbi5wcml2YXRlbGluay5tc2lkZW50aXR5LmNvbYIPc3RzLndpbmRvd3MubmV0MD4GA1UdIAQ3MDUwMwYGZ4EMAQICMCkwJwYIKwYBBQUHAgEWG2h0dHA6Ly93d3cuZGlnaWNlcnQuY29tL0NQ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aWRlbnRpdHkuY29tgiUqLmFhZGtkcy5wcmQucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgicqLmFjY2Vzc2NvbnRyb2wuYWFkdHN0My53aW5kb3dzLWludC5uZXSCHyouYWNjZXNzY29udHJvbC53aW5kb3dzLXBwZS5uZXSCGyouYWNjZXNzY29udHJvbC53aW5kb3dzLm5ldIIqKi5hZGxzLmFhZGtkcy5wcGUucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgioqLmFkbHMuYWFka2RzLnByZC5yZXBvcnRpbmcubXNpZGVudGl0eS5jb22CKiouYWR0aS5hYWRrZHMucHBlLnJlcG9ydGluZy5tc2lkZW50aXR5LmNvbYIqKi5hZHRpLmFhZGtkcy5wcmQucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgg0qLmF1dGhhcHAubmV0gg4qLmIyY2xvZ2luLmNvbYISKi5jcGltLndpbmRvd3MubmV0gikqLmQyay5hYWRrZHMucHBlLnJlcG9ydGluZy5tc2lkZW50aXR5LmNvbYIpKi5kMmsuYWFka2RzLnByZC5yZXBvcnRpbmcubXNpZGVudGl0eS5jb22CFSouZ2F0ZXdheS53aW5kb3dzLm5ldIIUKi5sb2dpbi5saXZlLWludC5jb22CECoubG9naW4ubGl2ZS5jb22CFSoubG9naW4ubWljcm9zb2Z0LmNvbYIbKi5sb2dpbi5taWNyb3NvZnRvbmxpbmUuY29tghcqLmxvZ2luLndpbmRvd3MtcHBlLm5ldIIZKi5sb2dpbmNlcnQubWljcm9zb2Z0LmNvbYIbKi5sb2dpbmNlcnQud2luZG93cy1wcGUubmV0giAqLm1pY3Jvc29mdGFpay1pbnQuYXp1cmUtaW50Lm5ldIIYKi5taWNyb3NvZnRhaWsuYXp1cmUubmV0ghgqLnB0LmFhZGcubXNpZGVudGl0eS5jb22CFyouci5sb2dpbi5taWNyb3NvZnQuY29tgh0qLnIubG9naW4ubWljcm9zb2Z0b25saW5lLmNvbYIbKi5yLnByZC5hYWRnLm1zaWRlbnRpdHkuY29tghEqLndpbmRvd3MtcHBlLm5ldIIhYWFkY2RuLnByaXZhdGVsaW5rLm1zaWRlbnRpdHkuY29tgidhYWRjZG5pbWFnZXMucHJpdmF0ZWxpbmsubXNpZGVudGl0eS5jb22CEGFhZGcud2luZG93cy5uZXSCFmFhZGd2Ni5wcGUud2luZG93cy5uZXSCEmFhZGd2Ni53aW5kb3dzLm5ldIIlYWNjZXNzY29udHJvbC5hYWR0c3QzLndpbmRvd3MtaW50Lm5ldIIXYXBpLnBhc3N3b3JkLmNjc2N0cC5jb22CJWFwaS5wYXNzd29yZHJlc2V0Lm1pY3Jvc29mdG9ubGluZS5jb22CImF1dG9sb2dvbi5taWNyb3NvZnRhenVyZWFkLXNzby5jb22CJmNsaWVudGNvbmZpZy5taWNyb3NvZnRvbmxpbmUtcC1pbnQubmV0giJjbGllbnRjb25maWcubWljcm9zb2Z0b25saW5lLXAubmV0gh5kaXJlY3Rvcnlwcm94eS5wcGUud2luZG93cy5uZXSCGmRpcmVjdG9yeXByb3h5LndpbmRvd3MubmV0ghpnYXRld2F5Zm9ya2luZy53aW5kb3dzLm5ldIIVZ3JhcGgucHBlLndpbmRvd3MubmV0ghJsb2dpbi5saXZlLWludC5jb22CDmxvZ2luLmxpdmUuY29tghdsb2dpbi5taWNyb3NvZnQtcHBlLmNvbYITbG9naW4ubWljcm9zb2Z0LmNvbYIbbG9naW4ubWljcm9zb2Z0b25saW5lLXAuY29tghlsb2dpbi5taWNyb3NvZnRvbmxpbmUuY29tghFsb2dpbi53aW5kb3dzLm5ldIIdbG9naW5jZXJ0Lm1pY3Jvc29mdG9ubGluZS5jb22CHm1pY3Jvc29mdGFpay1pbnQuYXp1cmUtaW50Lm5ldIIWbWljcm9zb2Z0YWlrLmF6dXJlLm5ldIIfbmV4dXMubWljcm9zb2Z0b25saW5lLXAtaW50LmNvbYIbbmV4dXMubWljcm9zb2Z0b25saW5lLXAuY29tghZuZXh1cy5wYXNzcG9ydC1pbnQuY29tghNwYXNzd29yZC5jY3NjdHAuY29tgi1wYXNzd29yZHJlc2V0LmFjdGl2ZWRpcmVjdG9yeS53aW5kb3dzYXp1cmUudXOCIXBhc3N3b3JkcmVzZXQubWljcm9zb2Z0b25saW5lLmNvbYIlcHBlLmFhZGNkbi5wcml2YXRlbGluay5tc2lkZW50aXR5LmNvbYIPc3RzLndpbmRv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 request-method GET response-head HTTP/1.1 200 OK
+Content-Type: text/css
+Last-Modified: Wed, 25 Sep 2024 11:41:45 GMT
+ETag: "d3d52e63ffdb1:0"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Length: 12388
+Cache-Control: max-age=0
+Accept-Ranges: bytes
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 0; mode=block
+Access-Control-Allow-Headers: authorization,content-type,session-id,client-request-id,x-ms-client-request-id,x-ms-client-session-id,x-ms-effective-locale,x-ms-command-name
+Access-Control-Allow-Methods: GET, POST, PUT, OPTIONS
+Access-Control-Max-Age: 86400
+Date: Mon, 30 Sep 2024 10:20:08 GMT
+ original-response-headers Cache-Control: max-age=0
+Content-Type: text/css
+Last-Modified: Wed, 25 Sep 2024 11:41:45 GMT
+Accept-Ranges: bytes
+ETag: "d3d52e63ffdb1:0"
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 0; mode=block
+Access-Control-Allow-Headers: authorization,content-type,session-id,client-request-id,x-ms-client-request-id,x-ms-client-session-id,x-ms-effective-locale,x-ms-command-name
+Access-Control-Allow-Methods: GET, POST, PUT, OPTIONS
+Access-Control-Max-Age: 86400
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Date: Mon, 30 Sep 2024 10:18:04 GMT
+Content-Length: 12388
+ ctid 5 uncompressed-len 0 net-response-time-onstart 447 net-response-time-onstop 448   0d

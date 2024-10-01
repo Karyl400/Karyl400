@@ -1,0 +1,66 @@
+{
+  "Version": "23.10",
+  "OEM": {
+    "Vendor": "HP",
+    "Product": "HP Pavilion Laptop 15-eg1xxx",
+    "Family": "103C_5335KV HP Pavilion"
+  },
+  "BIOS": {
+    "Vendor": "Insyde",
+    "Version": "F.23"
+  },
+  "Arch": "amd64",
+  "HwCap": "x86-64-v4",
+  "GPU": [
+    {
+      "Vendor": "8086",
+      "Model": "9a49"
+    }
+  ],
+  "RAM": 12,
+  "Partitions": [
+    200.5,
+    0.1
+  ],
+  "Screens": [
+    {
+      "Size": "340mmx190mm",
+      "Resolution": "1920x1080",
+      "Frequency": "59.96"
+    }
+  ],
+  "Autologin": false,
+  "LivePatch": false,
+  "Session": {
+    "DE": "ubuntu:GNOME",
+    "Name": "ubuntu",
+    "Type": "wayland"
+  },
+  "Language": "en_US",
+  "Timezone": "Africa/Porto-Novo",
+  "Install": {
+    "Type": "Flutter",
+    "OEM": false,
+    "Media": "Ubuntu 23.10.1",
+    "Stages": {
+      "7": "loading",
+      "11": "locale",
+      "16": "welcome",
+      "22": "keyboard",
+      "38": "network",
+      "40": "source",
+      "47": "storage",
+      "51": "confirm",
+      "56": "timezone",
+      "79": "identity",
+      "119": "theme",
+      "129": "install",
+      "223": "done"
+    },
+    "Language": "en",
+    "Minimal": false,
+    "RestrictedAddons": false,
+    "PartitionMethod": "resize_use_free",
+    "UseActiveDirectory": false
+  }
+}

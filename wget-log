@@ -1,0 +1,9 @@
+--2024-09-23 15:32:33--  http://dumpscript.epitest.eu/
+Resolving dumpscript.epitest.eu (dumpscript.epitest.eu)... 213.186.33.5
+Connecting to dumpscript.epitest.eu (dumpscript.epitest.eu)|213.186.33.5|:80... connected.
+HTTP request sent, awaiting response... 301 Moved Permanently
+Location: https://raw.githubusercontent.com/Epitech/dump/master/dump.sh [following]
+--2024-09-23 15:32:42--  https://raw.githubusercontent.com/Epitech/dump/master/dump.sh
+Resolving raw.githubusercontent.com (raw.githubusercontent.com)... 185.199.110.133, 185.199.111.133, 185.199.108.133, ...
+Connecting to raw.githubusercontent.com (raw.githubusercontent.com)|185.199.110.133|:443... connected.
+Unable to establish SSL connection.

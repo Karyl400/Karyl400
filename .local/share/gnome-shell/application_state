@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<application-state>
+  <context id="">
+    <application id="libreoffice-writer.desktop" score="1" last-seen="1727714158"/>
+    <application id="org.gnome.FileRoller.desktop" score="0" last-seen="1727164346"/>
+    <application id="org.gnome.TextEditor.desktop" score="1.5" last-seen="1727726432"/>
+    <application id="snap-store_snap-store.desktop" score="0" last-seen="1727716727"/>
+    <application id="org.gnome.Tecla.desktop" score="2.5" last-seen="1727190319"/>
+    <application id="org.gnome.Nautilus.desktop" score="208.00202941894531" last-seen="1727726436"/>
+    <application id="libreoffice-startcenter.desktop" score="0" last-seen="1727714150"/>
+    <application id="gnome-wifi-panel.desktop" score="0" last-seen="0"/>
+    <application id="gnome-initial-setup.desktop" score="4.57763671875e-05" last-seen="1727096155"/>
+    <application id="update-manager.desktop" score="0" last-seen="1727104597"/>
+    <application id="org.gnome.Terminal.desktop" score="15190.497116088867" last-seen="1727726824"/>
+    <application id="simple-scan.desktop" score="1" last-seen="1727685138"/>
+    <application id="algobox.desktop" score="3973" last-seen="1727368757"/>
+    <application id="thunderbird.desktop" score="0" last-seen="1727096186"/>
+    <application id="firefox_firefox.desktop" score="4373.5" last-seen="1727726823"/>
+    <application id="org.gnome.Settings.desktop" score="25" last-seen="1727712129"/>
+    <application id="yelp.desktop" score="0" last-seen="1727188382"/>
+  </context>
+</application-state>

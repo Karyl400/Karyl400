@@ -1,0 +1,498 @@
+ï»¿//------------------------------------------------------------
+// Copyright (c) Microsoft Corporation.  All rights reserved.
+//------------------------------------------------------------
+
+var Button = new Object();
+
+Button.ActiveButton = null;
+Button.FocusButton = null;
+Button.DefaultButton = null;
+Button.CancelButton = null;
+Button.ActivatedButtonID = null;
+Button.Groups = {};
+
+Button.SetText = function(id, text) {
+    var button = document.getElementById(id);
+    if (button != null) {
+        for (var i = 0; i < button.children.length; i++) {
+            var ch = button.children[i];
+            if (ch.tagName.toLowerCase() == 'span') {
+                ch.innerHTML = text;    //// TODO: this causes the text wrapped with an <a> tag to get inserted in Firefox, which needs to get fixed.
+                break;
+            }
+        }
+    }
+    var span = document.getElementById(id + '_disabled');
+    if (span != null) {
+        for (var i = 0; i < span.children.length; i++) {
+            var ch = span.children[i];
+            if (ch.tagName.toLowerCase() == 'span') {
+                ch.innerHTML = text;
+                break;
+            }
+        }
+    }
+
+    Button.ResizeButtons();
+}
+
+Button.Click = function(id) {
+    var button = document.getElementById(id);
+    if (button != null) {
+        Button.SimulateClick(button);
+    }
+}
+
+Button.Enable = function(id)
+{
+    var button = document.getElementById(id);
+    var span = document.getElementById(id + '_disabled');
+
+    if ((button != null) && (span != null))
+    {
+        button.disable = false;
+        
+        // check to make sure the button is visible before modifing the display property
+        if ((button.style.display == 'inline-block') || (span.style.display == 'inline-block'))
+        {
+            span.style.display = 'none';
+            button.style.display = 'inline-block';
+        }
+    }
+}
+
+Button.Disable = function(id)
+{
+    var button = document.getElementById(id);
+    var span = document.getElementById(id + '_disabled');
+
+    if ((button != null) && (span != null))
+    {
+        // check to make sure the button is visible before modifing the display property
+        if ((button.style.display == 'inline-block') || (span.style.display == 'inline-block'))
+        {
+            button.style.display = 'none';
+            span.style.display = 'inline-block';
+        }
+
+        button.disable = true;
+    }
+}
+
+Button.Show = function(id)
+{
+    var button = document.getElementById(id);
+    var span = document.getElementById(id + '_disabled');
+
+    if ((button != null) && (span != null))
+    {
+        if (button.disable)
+        {
+            button.style.display = 'none';
+            button.style.visibility = 'visible';
+            span.style.visibility = 'visible';
+            span.style.display = 'inline-block';
+        }
+        else
+        {
+            span.style.display = 'none';
+            span.style.visibility = 'visible';
+            button.style.visibility = 'visible';
+            button.style.display = 'inline-block';
+        }
+    }
+}
+
+Button.Hide = function(id, leaveInLayout)
+{
+    var button = document.getElementById(id);
+    var span = document.getElementById(id + '_disabled');
+
+    if ((button != null) && (span != null))
+    {
+        if (leaveInLayout)
+        {
+            span.style.display = 'none';
+            span.style.visibility = 'hidden';
+            button.style.display = 'inline-block';
+            button.style.visibility = 'hidden';
+        }
+        else
+        {
+            span.style.display = 'none';
+            button.style.display = 'none';
+        }
+    }
+}
+
+Button.AddGroup = function(id, group) {
+    var ids = Button.Groups[group];
+    if (ids) {
+        ids[ids.length] = id;
+    }
+    else {
+        Button.Groups[group] = [id];
+    }
+}
+
+Button.ResizeButtons = function() {
+    for (groupName in Button.Groups) {
+        var ids = Button.Groups[groupName];
+
+        if (ids) {
+            // Find the maxWidth of all the buttons in this group
+            var maxWidth = 0;
+            for (var i = 0; i < ids.length; i++) {
+                var button = document.getElementById(ids[i]);
+                if (button != null) {
+                    var width = Button.GetWidth(button);
+                    if (width > maxWidth) {
+                        maxWidth = width;
+                    }
+                }
+            }
+
+            // Set all of the buttons in this group to the maxWidth
+            for (var i = 0; i < ids.length; i++) {
+                var span = document.getElementById(ids[i] + '_disabled');
+                if (span != null) {
+                    span.style.width = maxWidth + 'px';
+                }
+                var button = document.getElementById(ids[i]);
+                if (button != null) {
+                    // bug 45623 - Resizing all buttons by at least one pixel so IE7 renders them correctly
+                    button.style.width = (maxWidth + 1) + 'px';
+                }
+            }
+        }
+    }
+}
+
+Button.GetWidth = function(button)
+{
+    var width = 0;
+
+    // NOTE: Here we are throwing away any custom width set directly on the button so we can get an accurate measurement of the
+    // underlying button content width. We use the content width to set width on all buttons in a button group.
+    // Therefore, we were already throwing away custom width when we expand buttons to match other buttons in the button group.
+    // Now we are also throwing away custom width when they are larger than the content of any button in the group.
+    button.style.width = 'auto';
+
+    // button doesn't have layout yet, so cannot get width
+    // do some fancy work to create and measure it
+    if (button.style.display == 'none' || button.clientWidth == 0)
+    {
+        var tempButton = button.cloneNode(true);
+
+        tempButton.style.position = 'absolute';
+        tempButton.style.left = '-10000px';
+        tempButton.style.display = 'inline-block';
+
+        var element = document.body.appendChild(tempButton);
+        width = element.clientWidth;
+        
+        // now get rid of the element
+        element.style.display = 'none';
+        document.body.removeChild(element);
+    }
+    else
+    {
+        width = button.clientWidth;
+    }
+
+    return width;
+}
+
+Button.MouseOver = function(id)
+{
+    if (Button.ActiveButton == id)
+    {
+        Button.SetActiveState(id);
+    }
+    else
+    {
+        Button.SetHoverState(id);
+    }
+}
+
+Button.MouseOut = function(id)
+{
+    if ((Button.FocusButton == id) || ((Button.FocusButton == null) && (Button.DefaultButton == id)))
+    {
+        Button.SetFocusedState(id);
+    }
+    else
+    {
+        Button.SetRestState(id);
+    }
+}
+
+Button.MouseDown = function(id)
+{
+    Button.ActiveButton = id;
+    Button.SetActiveState(id);
+}
+
+Button.Focus = function(id)
+{
+    Button.FocusButton = id;
+
+    if (Button.ActiveButton == id)
+    {
+        Button.SetActiveState(id);
+    }
+    else
+    {
+        Button.SetFocusedState(id);
+    }
+}
+
+Button.Blur = function(id)
+{
+    Button.FocusButton = null;
+
+    Button.SetRestState(id);
+
+    if (Button.DefaultButton != null && Button.DefaultButton != '')
+    {
+        Button.SetFocusedState(Button.DefaultButton);
+    }
+    
+}
+
+Button.MouseUp = function()
+{
+    if (Button.ActiveButton != null)
+    {
+        Button.SetFocusedState(Button.ActiveButton);
+        Button.ActiveButton = null;
+    }
+}
+
+Button.AttachDefaultButtonHandlers = function()
+{
+    var elems = window.document.getElementsByTagName('a');
+
+    for (i = 0; i < elems.length; i++)
+    {
+        $addHandler(elems[i], 'blur', Button.OnBlurEnableDefaultButtonHandler);
+        $addHandler(elems[i], 'focus', Button.OnFocusDisableDefaultButtonHandler);
+    }
+
+    elems = window.document.getElementsByTagName('textarea');
+
+    for (i = 0; i < elems.length; i++)
+    {
+        $addHandler(elems[i], 'blur', Button.OnBlurEnableDefaultButtonHandler);
+        $addHandler(elems[i], 'focus', Button.OnFocusDisableDefaultButtonHandler);
+    }
+
+    elems = window.document.getElementsByTagName('select');
+
+    for (i = 0; i < elems.length; i++)
+    {
+        $addHandler(elems[i], 'blur', Button.OnBlurEnableDefaultButtonHandler);
+        $addHandler(elems[i], 'focus', Button.OnFocusDisableDefaultButtonHandler);
+    }
+
+    elems = window.document.getElementsByTagName('form');
+
+    for (i = 0; i < elems.length; i++)
+    {
+        $addHandler(elems[i], 'keypress', Button.SuppressionDefaultKeyHandling);
+    }
+}
+
+Button.OnBlurEnableDefaultButtonHandler = function(evt)
+{
+    if (Button.DefaultButton != null && Button.DefaultButton != '')
+    {
+        Button.SetFocusedState(Button.DefaultButton);
+    }
+}
+
+Button.OnFocusDisableDefaultButtonHandler = function(evt)
+{
+    if (Button.DefaultButton != null && Button.DefaultButton != evt.target.id)
+    {
+        Button.SetRestState(Button.DefaultButton);
+    }
+}
+
+Button.DefaultButtonKeyDownHandler = function(evt)
+{
+    var target = evt.target || evt.srcElement;
+    var tagName = target.tagName;
+
+    if (((evt.charCode == 13) || (evt.keyCode == 13)) && (Button.DefaultButton != null) && (Button.DefaultButton != '')) // Enter key code
+    {
+        if ((tagName.toUpperCase() != 'A') &&
+            (tagName.toUpperCase() != 'TEXTAREA') &&
+            (tagName.toUpperCase() != 'SELECT'))
+        {
+            Button.ActivatedButtonID = Button.DefaultButton;
+        }
+    }
+
+    if (((evt.charCode == 27) || (evt.keyCode == 27)) && (Button.CancelButton != null) && (Button.CancelButton != '')) // Esc key code
+    {
+        if ((tagName.toUpperCase() != 'SELECT'))
+        {
+            Button.ActivatedButtonID = Button.CancelButton;
+        }
+    }
+    
+    return true;
+}
+
+Button.DefaultButtonKeyUpHandler = function(evt)
+{
+    if (Button.ActivatedButtonID != null)
+    {
+        var elem = document.getElementById(Button.ActivatedButtonID);
+
+        Button.ActivatedButtonID = null;    // Clean out the last key down, so that we know if a new key down happened.
+
+        if (elem != null)
+        {
+            if (elem.style.display.toLowerCase() != 'none')
+            {
+                Button.SimulateClick(elem);
+            }            
+        }
+    }
+    
+    return true;
+}
+
+Button.SuppressionDefaultKeyHandling = function(evt)
+{
+    if (Button.ActivatedButtonID != null)
+    {
+        if (evt.preventDefault)
+        {
+            evt.preventDefault();
+        }
+        else
+        {
+            evt.keyCode = 0;
+            evt.cancelBubble = true;
+            evt.returnValue = false;
+        }
+
+        return false;
+    }
+
+    return true;
+}
+
+Button.SimulateClick = function(elem)
+{
+    if (elem.click && !(Sys.Browser.agent == Sys.Browser.Firefox))
+    {
+        elem.click();
+    }
+    else
+    {
+        var clickEvt = document.createEvent("MouseEvents");
+        clickEvt.initMouseEvent("click", true, true, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null);
+        if (elem.dispatchEvent(clickEvt) && (Sys.Browser.agent == Sys.Browser.Firefox))
+        {
+            // Firefox does not perform the default action of following the href on <a> tags, so we have to manually follow it.
+            window.location.href = elem.href;
+        }
+    }
+}
+
+Button.SetDefaultButton = function(id)
+{
+    if (Button.DefaultButton != null && Button.DefaultButton != '')
+    {
+        Button.SetRestState(Button.DefaultButton);
+    }
+
+    Button.DefaultButton = id
+
+    Button.SetFocusedState(id);
+}
+
+Button.SetCancelButton = function(id)
+{
+    Button.CancelButton = id
+}
+
+Button.SetRestState = function(id)
+{
+    Button.SetCssClass(id, '');
+}
+
+Button.SetHoverState = function(id)
+{
+    Button.SetCssClass(id, 'hover');
+}
+
+Button.SetActiveState = function(id)
+{
+    Button.SetCssClass(id, 'active');
+}
+
+Button.SetFocusedState = function(id)
+{
+    Button.SetCssClass(id, 'focus');
+}
+
+Button.SetCssClass = function(id, className)
+{
+    var button = document.getElementById(id);
+
+    if (button != null)
+    {
+        if (className == null || className == '')
+        {
+            className = button.attributes.boxtype.value;
+        }
+        else
+        {
+            className = button.attributes.boxtype.value + '-' + className;
+        }
+
+        var classes = button.className.split(' ');
+        if (classes.length > 0)
+        {
+            // replace the first class that is assumed to be the button class with the new button class.
+            classes[0] = className;
+            className = classes.join(' ');
+        }
+
+        button.className = className;
+    }
+}“¦÷f¼      fú{Xfú{XGaþ<fú{X   u    O^partitionKey=%28https%2Cmicrosoftonline.com%29,:https://passwordreset.microsoftonline.com/js/Button.js?v=1342177280 necko:classified 1 strongly-framed 1 security-info FnhllAKWRHGAlo+ESXykKAAAAAAAAAAAwAAAAAAAAEaphjojH6pBabDSgSnsfLHeAAAAAgAAAAAAAAAAAAAAAAAAAAEAOQFmCjImkVxP+7sgiYWmMt8FvcOXmlQiTNWFiWlrbpbqgwAAAAAAAA4DMIIN/zCCDOegAwIBAgIQC0TKKRi9ejl7gq9nUeNWZTANBgkqhkiG9w0BAQsFADBNMQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMScwJQYDVQQDEx5EaWdpQ2VydCBTSEEyIFNlY3VyZSBTZXJ2ZXIgQ0EwHhcNMjQwNTIxMDAwMDAwWhcNMjUwNTIxMjM1OTU5WjBwMQswCQYDVQQGEwJVUzETMBEGA1UECBMKV2FzaGluZ3RvbjEQMA4GA1UEBxMHUmVkbW9uZDEeMBwGA1UEChMVTWljcm9zb2Z0IENvcnBvcmF0aW9uMRowGAYDVQQDExFncmFwaC53aW5kb3dzLm5ldDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAPNeu9Pgs3J+rIyAkKNJkujIZ/joRuWU+iDNy6ZyT7l7+z+/BkWpPzBO8PELefr2staTnY1gqk0zepBrClH2x7Bb/oxZNWZgDRv28YysO5ZUziSh0gXvlGWAdJ2nzLacNeAhit28SKjMgu593UAGwJzKSpG2wiquR73oOykk3t6mrdwt4y9bUc093igF4W80bZlfDiSVRsuhqBXx+s4AdVQ4kVs3ysqYasAKpGlIG8oZh/5EgWteQgQgEHDHnLAgUr2Eb6uNnQj6bd43SwDmKpcxfpUD73lSD9NUit+XFY7fMkyALMlLepa8igV1lHu+J9jhTmRY4fD1WSANuXEYTLECAwEAAaOCCrYwggqyMB8GA1UdIwQYMBaAFA+AYRyCMWHVLyjnjUY4tCzhxtniMB0GA1UdDgQWBBTnoSIXXZgrX0LOczgZbYxDEynzojCCB10GA1UdEQSCB1QwggdQghFncmFwaC53aW5kb3dzLm5ldIISKi5hYWRnLndpbmRvd3MubmV0giUqLmFhZGtkcy5wcGUucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgiUqLmFhZGtkcy5wcmQucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgicqLmFjY2Vzc2NvbnRyb2wuYWFkdHN0My53aW5kb3dzLWludC5uZXSCHyouYWNjZXNzY29udHJvbC53aW5kb3dzLXBwZS5uZXSCGyouYWNjZXNzY29udHJvbC53aW5kb3dzLm5ldIIqKi5hZGxzLmFhZGtkcy5wcGUucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgioqLmFkbHMuYWFka2RzLnByZC5yZXBvcnRpbmcubXNpZGVudGl0eS5jb22CKiouYWR0aS5hYWRrZHMucHBlLnJlcG9ydGluZy5tc2lkZW50aXR5LmNvbYIqKi5hZHRpLmFhZGtkcy5wcmQucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgg0qLmF1dGhhcHAubmV0gg4qLmIyY2xvZ2luLmNvbYISKi5jcGltLndpbmRvd3MubmV0gikqLmQyay5hYWRrZHMucHBlLnJlcG9ydGluZy5tc2lkZW50aXR5LmNvbYIpKi5kMmsuYWFka2RzLnByZC5yZXBvcnRpbmcubXNpZGVudGl0eS5jb22CFSouZ2F0ZXdheS53aW5kb3dzLm5ldIIUKi5sb2dpbi5saXZlLWludC5jb22CECoubG9naW4ubGl2ZS5jb22CFSoubG9naW4ubWljcm9zb2Z0LmNvbYIbKi5sb2dpbi5taWNyb3NvZnRvbmxpbmUuY29tghcqLmxvZ2luLndpbmRvd3MtcHBlLm5ldIIZKi5sb2dpbmNlcnQubWljcm9zb2Z0LmNvbYIbKi5sb2dpbmNlcnQud2luZG93cy1wcGUubmV0giAqLm1pY3Jvc29mdGFpay1pbnQuYXp1cmUtaW50Lm5ldIIYKi5taWNyb3NvZnRhaWsuYXp1cmUubmV0ghgqLnB0LmFhZGcubXNpZGVudGl0eS5jb22CFyouci5sb2dpbi5taWNyb3NvZnQuY29tgh0qLnIubG9naW4ubWljcm9zb2Z0b25saW5lLmNvbYIbKi5yLnByZC5hYWRnLm1zaWRlbnRpdHkuY29tghEqLndpbmRvd3MtcHBlLm5ldIIhYWFkY2RuLnByaXZhdGVsaW5rLm1zaWRlbnRpdHkuY29tgidhYWRjZG5pbWFnZXMucHJpdmF0ZWxpbmsubXNpZGVudGl0eS5jb22CEGFhZGcud2luZG93cy5uZXSCFmFhZGd2Ni5wcGUud2luZG93cy5uZXSCEmFhZGd2Ni53aW5kb3dzLm5ldIIlYWNjZXNzY29udHJvbC5hYWR0c3QzLndpbmRvd3MtaW50Lm5ldIIXYXBpLnBhc3N3b3JkLmNjc2N0cC5jb22CJWFwaS5wYXNzd29yZHJlc2V0Lm1pY3Jvc29mdG9ubGluZS5jb22CImF1dG9sb2dvbi5taWNyb3NvZnRhenVyZWFkLXNzby5jb22CJmNsaWVudGNvbmZpZy5taWNyb3NvZnRvbmxpbmUtcC1pbnQubmV0giJjbGllbnRjb25maWcubWljcm9zb2Z0b25saW5lLXAubmV0gh5kaXJlY3Rvcnlwcm94eS5wcGUud2luZG93cy5uZXSCGmRpcmVjdG9yeXByb3h5LndpbmRvd3MubmV0ghpnYXRld2F5Zm9ya2luZy53aW5kb3dzLm5ldIIVZ3JhcGgucHBlLndpbmRvd3MubmV0ghJsb2dpbi5saXZlLWludC5jb22CDmxvZ2luLmxpdmUuY29tghdsb2dpbi5taWNyb3NvZnQtcHBlLmNvbYITbG9naW4ubWljcm9zb2Z0LmNvbYIbbG9naW4ubWljcm9zb2Z0b25saW5lLXAuY29tghlsb2dpbi5taWNyb3NvZnRvbmxpbmUuY29tghFsb2dpbi53aW5kb3dzLm5ldIIdbG9naW5jZXJ0Lm1pY3Jvc29mdG9ubGluZS5jb22CHm1pY3Jvc29mdGFpay1pbnQuYXp1cmUtaW50Lm5ldIIWbWljcm9zb2Z0YWlrLmF6dXJlLm5ldIIfbmV4dXMubWljcm9zb2Z0b25saW5lLXAtaW50LmNvbYIbbmV4dXMubWljcm9zb2Z0b25saW5lLXAuY29tghZuZXh1cy5wYXNzcG9ydC1pbnQuY29tghNwYXNzd29yZC5jY3NjdHAuY29tgi1wYXNzd29yZHJlc2V0LmFjdGl2ZWRpcmVjdG9yeS53aW5kb3dzYXp1cmUudXOCIXBhc3N3b3JkcmVzZXQubWljcm9zb2Z0b25saW5lLmNvbYIlcHBlLmFhZGNkbi5wcml2YXRlbGluay5tc2lkZW50aXR5LmNvbYIPc3RzLndpbmRvd3MubmV0MD4GA1UdIAQ3MDUwMwYGZ4EMAQICMCkwJwYIKwYBBQUHAgEWG2h0dHA6Ly93d3cuZGlnaWNlcnQuY29tL0NQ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aWRlbnRpdHkuY29tgiUqLmFhZGtkcy5wcmQucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgicqLmFjY2Vzc2NvbnRyb2wuYWFkdHN0My53aW5kb3dzLWludC5uZXSCHyouYWNjZXNzY29udHJvbC53aW5kb3dzLXBwZS5uZXSCGyouYWNjZXNzY29udHJvbC53aW5kb3dzLm5ldIIqKi5hZGxzLmFhZGtkcy5wcGUucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgioqLmFkbHMuYWFka2RzLnByZC5yZXBvcnRpbmcubXNpZGVudGl0eS5jb22CKiouYWR0aS5hYWRrZHMucHBlLnJlcG9ydGluZy5tc2lkZW50aXR5LmNvbYIqKi5hZHRpLmFhZGtkcy5wcmQucmVwb3J0aW5nLm1zaWRlbnRpdHkuY29tgg0qLmF1dGhhcHAubmV0gg4qLmIyY2xvZ2luLmNvbYISKi5jcGltLndpbmRvd3MubmV0gikqLmQyay5hYWRrZHMucHBlLnJlcG9ydGluZy5tc2lkZW50aXR5LmNvbYIpKi5kMmsuYWFka2RzLnByZC5yZXBvcnRpbmcubXNpZGVudGl0eS5jb22CFSouZ2F0ZXdheS53aW5kb3dzLm5ldIIUKi5sb2dpbi5saXZlLWludC5jb22CECoubG9naW4ubGl2ZS5jb22CFSoubG9naW4ubWljcm9zb2Z0LmNvbYIbKi5sb2dpbi5taWNyb3NvZnRvbmxpbmUuY29tghcqLmxvZ2luLndpbmRvd3MtcHBlLm5ldIIZKi5sb2dpbmNlcnQubWljcm9zb2Z0LmNvbYIbKi5sb2dpbmNlcnQud2luZG93cy1wcGUubmV0giAqLm1pY3Jvc29mdGFpay1pbnQuYXp1cmUtaW50Lm5ldIIYKi5taWNyb3NvZnRhaWsuYXp1cmUubmV0ghgqLnB0LmFhZGcubXNpZGVudGl0eS5jb22CFyouci5sb2dpbi5taWNyb3NvZnQuY29tgh0qLnIubG9naW4ubWljcm9zb2Z0b25saW5lLmNvbYIbKi5yLnByZC5hYWRnLm1zaWRlbnRpdHkuY29tghEqLndpbmRvd3MtcHBlLm5ldIIhYWFkY2RuLnByaXZhdGVsaW5rLm1zaWRlbnRpdHkuY29tgidhYWRjZG5pbWFnZXMucHJpdmF0ZWxpbmsubXNpZGVudGl0eS5jb22CEGFhZGcud2luZG93cy5uZXSCFmFhZGd2Ni5wcGUud2luZG93cy5uZXSCEmFhZGd2Ni53aW5kb3dzLm5ldIIlYWNjZXNzY29udHJvbC5hYWR0c3QzLndpbmRvd3MtaW50Lm5ldIIXYXBpLnBhc3N3b3JkLmNjc2N0cC5jb22CJWFwaS5wYXNzd29yZHJlc2V0Lm1pY3Jvc29mdG9ubGluZS5jb22CImF1dG9sb2dvbi5taWNyb3NvZnRhenVyZWFkLXNzby5jb22CJmNsaWVudGNvbmZpZy5taWNyb3NvZnRvbmxpbmUtcC1pbnQubmV0giJjbGllbnRjb25maWcubWljcm9zb2Z0b25saW5lLXAubmV0gh5kaXJlY3Rvcnlwcm94eS5wcGUud2luZG93cy5uZXSCGmRpcmVjdG9yeXByb3h5LndpbmRvd3MubmV0ghpnYXRld2F5Zm9ya2luZy53aW5kb3dzLm5ldIIVZ3JhcGgucHBlLndpbmRvd3MubmV0ghJsb2dpbi5saXZlLWludC5jb22CDmxvZ2luLmxpdmUuY29tghdsb2dpbi5taWNyb3NvZnQtcHBlLmNvbYITbG9naW4ubWljcm9zb2Z0LmNvbYIbbG9naW4ubWljcm9zb2Z0b25saW5lLXAuY29tghlsb2dpbi5taWNyb3NvZnRvbmxpbmUuY29tghFsb2dpbi53aW5kb3dzLm5ldIIdbG9naW5jZXJ0Lm1pY3Jvc29mdG9ubGluZS5jb22CHm1pY3Jvc29mdGFpay1pbnQuYXp1cmUtaW50Lm5ldIIWbWljcm9zb2Z0YWlrLmF6dXJlLm5ldIIfbmV4dXMubWljcm9zb2Z0b25saW5lLXAtaW50LmNvbYIbbmV4dXMubWljcm9zb2Z0b25saW5lLXAuY29tghZuZXh1cy5wYXNzcG9ydC1pbnQuY29tghNwYXNzd29yZC5jY3NjdHAuY29tgi1wYXNzd29yZHJlc2V0LmFjdGl2ZWRpcmVjdG9yeS53aW5kb3dzYXp1cmUudXOCIXBhc3N3b3JkcmVzZXQubWljcm9zb2Z0b25saW5lLmNvbYIlcHBlLmFhZGNkbi5wcml2YXRlbGluay5tc2lkZW50aXR5LmNvbYIPc3RzLndpbmRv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 request-method GET response-head HTTP/1.1 200 OK
+Content-Type: application/javascript
+Last-Modified: Wed, 25 Sep 2024 11:41:45 GMT
+ETag: "ba3759e63ffdb1:0"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Length: 12980
+Cache-Control: max-age=0
+Accept-Ranges: bytes
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 0; mode=block
+Access-Control-Allow-Headers: authorization,content-type,session-id,client-request-id,x-ms-client-request-id,x-ms-client-session-id,x-ms-effective-locale,x-ms-command-name
+Access-Control-Allow-Methods: GET, POST, PUT, OPTIONS
+Access-Control-Max-Age: 86400
+Date: Mon, 30 Sep 2024 10:20:08 GMT
+ original-response-headers Cache-Control: max-age=0
+Content-Type: application/javascript
+Last-Modified: Wed, 25 Sep 2024 11:41:45 GMT
+Accept-Ranges: bytes
+ETag: "ba3759e63ffdb1:0"
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 0; mode=block
+Access-Control-Allow-Headers: authorization,content-type,session-id,client-request-id,x-ms-client-request-id,x-ms-client-session-id,x-ms-effective-locale,x-ms-command-name
+Access-Control-Allow-Methods: GET, POST, PUT, OPTIONS
+Access-Control-Max-Age: 86400
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Date: Mon, 30 Sep 2024 10:18:04 GMT
+Content-Length: 12980
+ ctid 2 uncompressed-len 0 net-response-time-onstart 478 net-response-time-onstop 479   2´

@@ -1,0 +1,265 @@
+
+(function(angular){'use strict';var myApp=angular.module('console_bocal')
+myApp.controller('usersCtrl',['$rootScope','$scope','$http','$window','$location','$timeout','$uibModal',function($rootScope,$scope,$http,$window,$location,$timeout,$uibModal){if(localStorage.getItem('jwt')==null)
+{$window.location.href="#/login?next="+$location.path()
+return}
+else
+{$scope.errorMessage=""
+var refresh_users=function(){var config=$rootScope.config
+config['headers']['X-Fields']='id,firstname,lastname, group, active, locked, modification_time, creation_time, external_email, default_language, modification_time_tel'
+$http.get('api/'+$rootScope.user.domain+'/users',config).success(function(data,status){$scope.errorMessage=""
+$scope.user_list=data
+$timeout(function(){$('#user_list').DataTable({"oLanguage":{"sEmptyTable":"No user to display"}});$('#user_list').parent().addClass('table-responsive');},150)}).error(function(data,status){if(status==403){$scope.errorMessage="You don't have the right to display the user list."}})}
+refresh_users()
+$scope.openCreateModal=function(size,parentSelector){var parentElem=parentSelector?angular.element($document[0].querySelector('.modal-demo '+parentSelector)):undefined;var createModalInstance=$uibModal.open({animation:true,ariaLabelledBy:'modal-title',ariaDescribedBy:'modal-body',templateUrl:'createUserModal',controller:'createUserModal',size:size,appendTo:parentElem});createModalInstance.result.then(function(create_id){$scope.successMessage="User "+create_id+" successfully created"});};$scope.openModifyModal=function(size,parentSelector,user){localStorage.setItem('user',JSON.stringify(user))
+var parentElem=parentSelector?angular.element($document[0].querySelector('.modal-demo '+parentSelector)):undefined;var modifyModalInstance=$uibModal.open({animation:true,ariaLabelledBy:'modal-title',ariaDescribedBy:'modal-body',templateUrl:'modifyUserModal',controller:'modifyUserModal',size:size,appendTo:parentElem});modifyModalInstance.result.then(function(reload){console.log(reload)
+if(reload=='reload'){$('#user_list').DataTable().clear().destroy()
+refresh_users()}});}}
+$scope.removePopover={templateUrl:'removeUserPopoverTemplate',};$scope.deleteUser=function(user_modify){var url='api/'+$rootScope.user.domain+'/users/'+user_modify.id
+$http.delete(url,$rootScope.config).success(function(data,status){$scope.successMessage="User successfully deleted"
+$scope.errorMessage=""
+$('#user_list').DataTable().clear().destroy()
+refresh_users()}).error(function(data,status){$scope.errorMessage="Cannot delete the user: "+data.message})}}]);myApp.controller('createUserModal',['$rootScope','$scope','$http','$uibModalInstance',function($rootScope,$scope,$http,$uibModalInstance){$scope.sendSms=true
+$scope.sendMail=false
+$scope.ok_create=function(){var url='/api/'+$rootScope.user.domain+'/users'
+var group=document.getElementById("inputGroup").value;var payload={firstname:$scope.inputFirstname,lastname:$scope.inputLastname,group:group}
+if($scope.inputPhone!=""&&$scope.inputPhone!=undefined)
+payload['tel']=$scope.inputPhone
+if($scope.external_email!=""&&$scope.external_email!=undefined)
+payload['external_email']=$scope.external_email
+if($scope.default_language!=""&&$scope.default_language!=undefined)
+payload['default_language']=$scope.default_language
+if($scope.sendSms==true)
+payload['send_sms']='True'
+else
+payload['send_sms']='False'
+if($scope.sendMail==true)
+payload['send_mail']='True'
+else
+payload['send_mail']='False'
+$http.post(url,payload,$rootScope.config).success(function(data,status){$uibModalInstance.close(data['id'])}).error(function(data,status){$scope.errorMessage="Cannot create the user: "+data.message});};$scope.cancel=function(){$uibModalInstance.dismiss('cancel');};}]);myApp.controller('modifyUserModal',['$rootScope','$scope','$http','$uibModalInstance',function($rootScope,$scope,$http,$uibModalInstance){$scope.right_user_modify=$rootScope.hasRight('users.modify')
+$scope.right_tel_modify=$rootScope.hasRight('users.tel')
+$scope.right_passwd_modify=$rootScope.hasRight('users.password')
+var user=$rootScope.booleanifyUser(JSON.parse(localStorage.getItem('user')))
+var url='api/'+$rootScope.user.domain+'/users/'+user.id
+$scope.refresh_user=function(){var config=$rootScope.config
+config['headers']['X-Fields']='id,firstname,lastname, group, active, locked, modification_time, creation_time, external_email, default_language'
+$http.get(url,config).success(function(data,status){$scope.user_modify=$rootScope.booleanifyUser(data)
+$scope.inputFirstnameModify=$scope.user_modify.firstname
+$scope.inputLastnameModify=$scope.user_modify.lastname
+$scope.inputGroupModify=$scope.user_modify.group
+$scope.inputLockModify=$scope.user_modify.locked
+$scope.inputActiveModify=$scope.user_modify.active
+$scope.inputExternalemailModify=$scope.user_modify.external_email
+$scope.inputDefaultlanguageModify=$scope.user_modify.default_language})}
+$scope.refresh_user()
+if($scope.right_tel_modify){var config=$rootScope.config
+config['headers']['X-Fields']='tel'
+$http.get(url+'/tel',config).success(function(data,status){$scope.user_modify.tel=$scope.inputPhoneModify=data['tel']
+$scope.errorMessage=""}).error(function(data,status){$scope.errorMessage="Cannot retrieve the phone number: "+data.message+'. '})}
+else
+$scope.warningMessage="Cannot retrieve the phone number: You will not be able to see it."
+$scope.ok_modify=function(){$scope.successMessage=""
+$scope.errorMessage=""
+$scope.warningMessage=""
+var payload_modify={}
+if($scope.inputFirstnameModify!=$scope.user_modify.firstname)
+payload_modify['firstname']=$scope.inputFirstnameModify
+if($scope.inputLastnameModify!=$scope.user_modify.lastname)
+payload_modify['lastname']=$scope.inputLastnameModify
+if($scope.inputDefaultlanguageModify!=$scope.user_modify.default_language)
+payload_modify['default_language']=$scope.inputDefaultlanguageModify
+if(!angular.equals(payload_modify,{})){$http.post(url,payload_modify,$rootScope.config).success(function(data,status){$scope.successMessage+='User correctly modified. '
+$scope.refresh_user()
+$scope.action='reload'}).error(function(data,status){$scope.errorMessage+='Cannot modify the the user: '+data.message+'. '})}
+var payload_modify={}
+if($scope.inputPhoneModify!=$scope.user_modify.tel)
+payload_modify['tel']=$scope.inputPhoneModify
+if($scope.inputExternalemailModify!=$scope.user_modify.external_email)
+payload_modify['external_email']=$scope.inputExternalemailModify
+if(!angular.equals(payload_modify,{})&&payload_modify['tel']){$http.post(url+'/tel',payload_modify,$rootScope.config).success(function(data,status){$scope.successMessage+='Phone number correctly modified.\n'
+$scope.user_modify.tel=$scope.inputPhoneModify
+$scope.action='reload'}).error(function(data,status){$scope.errorMessage+='Cannot modifiy the user\'s tel: '+data.message+'. '})}
+if(!angular.equals(payload_modify,{})&&payload_modify['external_email']){$http.post(url+'/email',payload_modify,$rootScope.config).success(function(data,status){$scope.successMessage+='External email correctly modified.'
+$scope.user_modify.external_email=$scope.inputExternalemailModify
+$scope.action='reload'}).error(function(data,status){$scope.errorMessage+='Cannot modifiy the user\'s external email: '+data.message+'. '})}
+if($scope.inputActiveModify!=$scope.user_modify.active){var activeAction=($scope.inputActiveModify?'activate':'deactivate')
+$http.post(url+'/'+activeAction,{},$rootScope.config).success(function(data,status){$scope.successMessage+='User correctly '+activeAction+'d. '
+$scope.user_modify.active=$scope.inputActiveModify
+$scope.action='reload'}).error(function(data,status){$scope.errorMessage+='Cannot '+activeAction+' the user: '+data.message+'. '})}
+if($scope.inputLockModify!=$scope.user_modify.locked){var lockAction=($scope.inputLockModify?'lock':'unlock')
+$http.post(url+'/'+lockAction,{},$rootScope.config).success(function(data,status){$scope.successMessage+='User correctly '+lockAction+'ed. '
+$scope.user_modify.locked=$scope.inputLockModify
+$scope.action='reload'}).error(function(data,status){$scope.errorMessage+='Cannot '+lockAction+' the user: '+data.message+'. '})}}
+$scope.closeModal=function(action){$uibModalInstance.close(action);};}]);})(window.angular);        lh  xlhìó   20230929164800-8lOh  Ù6Çn-   https://console.bocal.org/js/usersCtrl.min.js          
+(function(angular){'use strict';var myApp=angular.module('console_bocal')
+myApp.controller('usersCtrl',['$rootScope','$scope','$http','$window','$location','$timeout','$uibModal',function($rootScope,$scope,$http,$window,$location,$timeout,$uibModal){if(localStorage.getItem('jwt')==null)
+{$window.location.href="#/login?next="+$location.path()
+return}
+else
+{$scope.errorMessage=""
+var refresh_users=function(){var config=$rootScope.config
+config['headers']['X-Fields']='id,firstname,lastname, group, active, locked, modification_time, creation_time, external_email, default_language, modification_time_tel'
+$http.get('api/'+$rootScope.user.domain+'/users',config).success(function(data,status){$scope.errorMessage=""
+$scope.user_list=data
+$timeout(function(){$('#user_list').DataTable({"oLanguage":{"sEmptyTable":"No user to display"}});$('#user_list').parent().addClass('table-responsive');},150)}).error(function(data,status){if(status==403){$scope.errorMessage="You don't have the right to display the user list."}})}
+refresh_users()
+$scope.openCreateModal=function(size,parentSelector){var parentElem=parentSelector?angular.element($document[0].querySelector('.modal-demo '+parentSelector)):undefined;var createModalInstance=$uibModal.open({animation:true,ariaLabelledBy:'modal-title',ariaDescribedBy:'modal-body',templateUrl:'createUserModal',controller:'createUserModal',size:size,appendTo:parentElem});createModalInstance.result.then(function(create_id){$scope.successMessage="User "+create_id+" successfully created"});};$scope.openModifyModal=function(size,parentSelector,user){localStorage.setItem('user',JSON.stringify(user))
+var parentElem=parentSelector?angular.element($document[0].querySelector('.modal-demo '+parentSelector)):undefined;var modifyModalInstance=$uibModal.open({animation:true,ariaLabelledBy:'modal-title',ariaDescribedBy:'modal-body',templateUrl:'modifyUserModal',controller:'modifyUserModal',size:size,appendTo:parentElem});modifyModalInstance.result.then(function(reload){console.log(reload)
+if(reload=='reload'){$('#user_list').DataTable().clear().destroy()
+refresh_users()}});}}
+$scope.removePopover={templateUrl:'removeUserPopoverTemplate',};$scope.deleteUser=function(user_modify){var url='api/'+$rootScope.user.domain+'/users/'+user_modify.id
+$http.delete(url,$rootScope.config).success(function(data,status){$scope.successMessage="User successfully deleted"
+$scope.errorMessage=""
+$('#user_list').DataTable().clear().destroy()
+refresh_users()}).error(function(data,status){$scope.errorMessage="Cannot delete the user: "+data.message})}}]);myApp.controller('createUserModal',['$rootScope','$scope','$http','$uibModalInstance',function($rootScope,$scope,$http,$uibModalInstance){$scope.sendSms=true
+$scope.sendMail=false
+$scope.ok_create=function(){var url='/api/'+$rootScope.user.domain+'/users'
+var group=document.getElementById("inputGroup").value;var payload={firstname:$scope.inputFirstname,lastname:$scope.inputLastname,group:group}
+if($scope.inputPhone!=""&&$scope.inputPhone!=undefined)
+payload['tel']=$scope.inputPhone
+if($scope.external_email!=""&&$scope.external_email!=undefined)
+payload['external_email']=$scope.external_email
+if($scope.default_language!=""&&$scope.default_language!=undefined)
+payload['default_language']=$scope.default_language
+if($scope.sendSms==true)
+payload['send_sms']='True'
+else
+payload['send_sms']='False'
+if($scope.sendMail==true)
+payload['send_mail']='True'
+else
+payload['send_mail']='False'
+$http.post(url,payload,$rootScope.config).success(function(data,status){$uibModalInstance.close(data['id'])}).error(function(data,status){$scope.errorMessage="Cannot create the user: "+data.message});};$scope.cancel=function(){$uibModalInstance.dismiss('cancel');};}]);myApp.controller('modifyUserModal',['$rootScope','$scope','$http','$uibModalInstance',function($rootScope,$scope,$http,$uibModalInstance){$scope.right_user_modify=$rootScope.hasRight('users.modify')
+$scope.right_tel_modify=$rootScope.hasRight('users.tel')
+$scope.right_passwd_modify=$rootScope.hasRight('users.password')
+var user=$rootScope.booleanifyUser(JSON.parse(localStorage.getItem('user')))
+var url='api/'+$rootScope.user.domain+'/users/'+user.id
+$scope.refresh_user=function(){var config=$rootScope.config
+config['headers']['X-Fields']='id,firstname,lastname, group, active, locked, modification_time, creation_time, external_email, default_language'
+$http.get(url,config).success(function(data,status){$scope.user_modify=$rootScope.booleanifyUser(data)
+$scope.inputFirstnameModify=$scope.user_modify.firstname
+$scope.inputLastnameModify=$scope.user_modify.lastname
+$scope.inputGroupModify=$scope.user_modify.group
+$scope.inputLockModify=$scope.user_modify.locked
+$scope.inputActiveModify=$scope.user_modify.active
+$scope.inputExternalemailModify=$scope.user_modify.external_email
+$scope.inputDefaultlanguageModify=$scope.user_modify.default_language})}
+$scope.refresh_user()
+if($scope.right_tel_modify){var config=$rootScope.config
+config['headers']['X-Fields']='tel'
+$http.get(url+'/tel',config).success(function(data,status){$scope.user_modify.tel=$scope.inputPhoneModify=data['tel']
+$scope.errorMessage=""}).error(function(data,status){$scope.errorMessage="Cannot retrieve the phone number: "+data.message+'. '})}
+else
+$scope.warningMessage="Cannot retrieve the phone number: You will not be able to see it."
+$scope.ok_modify=function(){$scope.successMessage=""
+$scope.errorMessage=""
+$scope.warningMessage=""
+var payload_modify={}
+if($scope.inputFirstnameModify!=$scope.user_modify.firstname)
+payload_modify['firstname']=$scope.inputFirstnameModify
+if($scope.inputLastnameModify!=$scope.user_modify.lastname)
+payload_modify['lastname']=$scope.inputLastnameModify
+if($scope.inputDefaultlanguageModify!=$scope.user_modify.default_language)
+payload_modify['default_language']=$scope.inputDefaultlanguageModify
+if(!angular.equals(payload_modify,{})){$http.post(url,payload_modify,$rootScope.config).success(function(data,status){$scope.successMessage+='User correctly modified. '
+$scope.refresh_user()
+$scope.action='reload'}).error(function(data,status){$scope.errorMessage+='Cannot modify the the user: '+data.message+'. '})}
+var payload_modify={}
+if($scope.inputPhoneModify!=$scope.user_modify.tel)
+payload_modify['tel']=$scope.inputPhoneModify
+if($scope.inputExternalemailModify!=$scope.user_modify.external_email)
+payload_modify['external_email']=$scope.inputExternalemailModify
+if(!angular.equals(payload_modify,{})&&payload_modify['tel']){$http.post(url+'/tel',payload_modify,$rootScope.config).success(function(data,status){$scope.successMessage+='Phone number correctly modified.\n'
+$scope.user_modify.tel=$scope.inputPhoneModify
+$scope.action='reload'}).error(function(data,status){$scope.errorMessage+='Cannot modifiy the user\'s tel: '+data.message+'. '})}
+if(!angular.equals(payload_modify,{})&&payload_modify['external_email']){$http.post(url+'/email',payload_modify,$rootScope.config).success(function(data,status){$scope.successMessage+='External email correctly modified.'
+$scope.user_modify.external_email=$scope.inputExternalemailModify
+$scope.action='reload'}).error(function(data,status){$scope.errorMessage+='Cannot modifiy the user\'s external email: '+data.message+'. '})}
+if($scope.inputActiveModify!=$scope.user_modify.active){var activeAction=($scope.inputActiveModify?'activate':'deactivate')
+$http.post(url+'/'+activeAction,{},$rootScope.config).success(function(data,status){$scope.successMessage+='User correctly '+activeAction+'d. '
+$scope.user_modify.active=$scope.inputActiveModify
+$scope.action='reload'}).error(function(data,status){$scope.errorMessage+='Cannot '+activeAction+' the user: '+data.message+'. '})}
+if($scope.inputLockModify!=$scope.user_modify.locked){var lockAction=($scope.inputLockModify?'lock':'unlock')
+$http.post(url+'/'+lockAction,{},$rootScope.config).success(function(data,status){$scope.successMessage+='User correctly '+lockAction+'ed. '
+$scope.user_modify.locked=$scope.inputLockModify
+$scope.action='reload'}).error(function(data,status){$scope.errorMessage+='Cannot '+lockAction+' the user: '+data.message+'. '})}}
+$scope.closeModal=function(action){$uibModalInstance.close(action);};}]);})(window.angular);”ò¿Ÿ©   ©       ˛&§      angular    UÃ1y      myApp      iá      console_bocal      Ù»“Â
+      controller     %˙p	      usersCtrl      gPNú
+      $rootScope     )ŒË      $scope     œhm/      $http      ≈ê      $window	    È £	      $location
+      πtÎ      $timeout   ‘⁄Q	      $uibModal      ¨@;à      localStorage   Í√Òﬁ      getItem    …NwÒ      jwt    0+QA      location   ª©`X      href   óáﬂÑ      #/login?next=      ":k      path   5åïS      errorMessage   Fæûﬂ      refresh_users      ~û4      config     ¨yòü      headers    Ì[      X-Fields   Yø—á      id,firstname,lastname, group, active, locked, modification_time, creation_time, external_email, default_language, modification_time_tel    Û-1[      api/   ÈÜƒª      user   ∞ôw√      domain     e	•>      /users     …©\9      success    6ó(Å      data   m∫≤	      user_list       ˙°Ê”
+      #user_list!     +ø5√	      DataTable"      TmÕ¸	      oLanguage#      É›Áµ      sEmptyTable$    Œ
+LÅ      No user to display%     ˛Ë˘2      parent&     Bå|      addClass'   pyÒD      table-responsive(   ˛tuW      error)      ‰IÆ2      You don't have the right to display the user list.*     éúÑ      openCreateModal+    Üﬂ †      parentSelector,     
+±®î
+      parentElem-     [PÇ	      $document.      ÿ1:Ú      querySelector/       ü0ö      .modal-demo 0   •·√      createModalInstance1    óx5      open2   kÔÂ^	      animation3      Ès      ariaLabelledBy4     mæ      modal-title5    ùµÑ      ariaDescribedBy6    ¥L@˚
+      modal-body7     9˚Œ"      templateUrl8    ÎºËﬁ      createUserModal9    †Á„V      appendTo:   cyÛ	      create_id;      Aáû#      successMessage<     Q]∏q      User =      üú#Z       successfully created>      Ái∂k      openModifyModal?    ßª+À      setItem@    nßÎ	      stringifyA      V]˜Ú      modifyModalInstanceB    €VÜß      modifyUserModalC    MΩT      reloadD     ˛Q1      consoleE    =X˚      logF    ±/}Ó      clearG      ŒÛ˝      destroyH    ä ªw      removePopoverI      …Îw      removeUserPopoverTemplateJ      @‚b¬
+      deleteUserK     d«·      user_modifyL    HvΩW      /users/M    ‹å0      User successfully deletedN      Jß:Å      Cannot delete the user: O   ô’ùˆ      $uibModalInstanceP      6¬      sendSmsQ    Bi‘      sendMailR   ÷ {…	      ok_createS      ët%      /api/T      ∏OÄ      documentU   t«£      getElementByIdV     H˘5
+      inputGroupW     v÷ı      payloadX    Qî‚´	      firstnameY      √_∑?      inputFirstnameZ     Õ!]l      lastname[   π…8Ü      inputLastname\      ÚcW?
+      inputPhone]     IPJM      tel^    ]œ·      external_email_     w˜∞      default_language`   Ê‰L∏      send_smsa   Íí:≥      Trueb   ∫≈ÇÊ      Falsec      :<À	      send_maild      ﬂb+      poste   i¿Î      Cannot create the user: f   ﬁΩO      dismissg    
+Ÿ
+≈      right_user_modifyh      Y)JV      hasRighti   >*üÃ      users.modifyj   ,"GA      right_tel_modifyk   Ê˘Îl	      users.tell      ∫/È      right_passwd_modifym    'Q“      users.passwordn     QôèÛ      booleanifyUsero     5ıá∆      parsep      ÿπ£)      refresh_userq   Çïp      id,firstname,lastname, group, active, locked, modification_time, creation_time, external_email, default_languager   E–Ñ¿      inputFirstnameModifys   gè¸Ç      inputLastnameModifyt    A{.      inputGroupModifyu   m∆ä≠      inputLockModifyv    \_6˚      lockedw     i’à      inputActiveModifyx      å®Px      activey     ËPÈÿ      inputExternalemailModifyz   Œâ‡      inputDefaultlanguageModify{     ê¡˘t      /tel|   πq7A      inputPhoneModify}   j@o"      Cannot retrieve the phone number: ~     Eüî.      .      ã¶ë$      warningMessageÄ     ú},A      Cannot retrieve the phone number: You will not be able to see it.Å      eêQk	      ok_modifyÇ      WX—n      payload_modifyÉ     ùó       equalsÑ     Bc◊      User correctly modified. Ö      	‡Ï      actionÜ     '{3Ã      Cannot modify the the user: á   ùpN!      Phone number correctly modified.
+à      -˚lÒ      Cannot modifiy the user's tel: â    ≥ÎXÒ      /emailä     êcD"      External email correctly modified.ã     >ú^•*      Cannot modifiy the user's external email: å     ßí y      activeActionç   Û4P      activateé   ›C!
+      deactivateè     z‘%      User correctly ê    Î&J      d. ë    †y`œ      Cannot í    ,‰·       the user: ì    8º¶˛
+      lockActionî     Ÿø      lockï   áxÖÚ      unlockñ     …e      ed. ó   ıè—≤
+      closeModalò     ¯2áâ      windowô     À:ñ      refresh_users/<ö    )—2      refresh_users/</<õ      ’≥∂1      $scope.openCreateModalú      ¿À      $scope.openCreateModal/<ù   ê;˜Å      $scope.openModifyModalû     4Q9      $scope.openModifyModal/<ü   ñO_      $scope.deleteUser†      ¸ FO      $scope.deleteUser/<°    ›∂Œn      $scope.ok_create¢   ˇÇMÒ      $scope.ok_create/<£     :eV      $scope.cancel§      ¸Ü.5      $scope.refresh_user•    πù¸%      $scope.refresh_user/<¶      
+ÜÓ      $scope.ok_modifyß   Fgá      $scope.ok_modify/<®     ∏Tö"      $scope.closeModal     $   ê  $   $              Ô%,â                                                                                                                                                                      	      	           
+                                                                                                                                                                                                                                                                                                                                                                                                     !                 "                 #      ≥Oåc                           P                 P  P  P  	  
+  P  P  P                               Ÿ                                 Ÿ              Õ  +  ,  0               :              Õ  +    ,  A               C              K                   Ÿ                 Ÿ                 P  P  PO  P                ’   W                 Ÿ                 Ÿ                                P  P  PO  P   `                                 Ÿ                 Ÿ                 Ÿ                Ç  å  Pì  P               Ÿ                 Ÿ                 Ÿ                 Ÿ                 Ÿ                 Ÿ                 Ÿ                 Ÿ                 Ÿ                 Ÿ               Ö  Ø¬0∞IÙ$KEÆ˙ö         "          #     #     2  3  5  7    Õ  9     #   2  3  5  7    Õ  9        7          X  Z  ’                                                           á&’™ç!´!$   D     ÖLÒD                             j    ¥   H   t ÿ°0 `PF]*KP$P ú  UN!äú  "  	                    ∂  «   ÿ∫   ⁄H   ›   p ∆   ÿ∑   ⁄H   ›   e      f       f      f      f   	   f   
+   f      f   j   f   t ÿ∑   ⁄H   ›   e      f       f      f      f   j   f   t ÿ∑   ⁄H   ›   e      f       f      f      f   j   f   t ÿ°)!`Pë P8`Pï **	**
+****ˇˇˇùPD p`Pï $**	***ˇˇˇ∞PD& Ä `Pï $**	***ˇˇˇ∞PD\ IP X  ÉõqX  Ô   -                     ∂  «   ÿ∂ «   ÿ∂ «   ÿ∂ «   ÿ∂ «   ÿ¥   ⁄H   ›   p ñ2   ì   µ H      µ ⁄H   ›p  %K   ÿ ûïO   ì
+   ∫      K	   ÿj
+   «   ÿ∫    t  ÿ∫   j   K   ÿ∫   j   K   ÿì   ∫   7      :   K   ÿ∫   j   K   ÿ°≠ B`Pë P? `Pó 0P:`PA lK `Pê0 `PK
+`P:`Pê Ä Ï`Pï@`P*ê *`Pê@ lP  ∞   Å±^g∞   q                         ∫   H   ∆   ÿ∑   H      K   ÿ∫   ⁄H   ›   ∫   H   H   %	   %∑   p ⁄H
+   ›j   p ⁄H   ›j   t ÿ° `P?`Pî0`P´ P/3PO Ä  °P$wP h   ?Ωh   1                         ∫      K   ÿ∫   µ  K   ÿ∫    j   ñ t ÿ° `Pê0`P>`P.P$Ä  ñP  †   ÔCwK†   [                          ¥       p ⁄H   ›7   7      :   :   t ÿ¥       p ⁄H	   ›p  ⁄H
+   ›   t ÿ° `P+P/%/ˇˇˇËP$>`P+P*P/	P$P   X   £-ˆÍX   '                         µ ìñ   ì   ∫      K   ÿì   ° `Pë `Pï IP     ©~W  Ω                        µ ñ8   ì   ∫  ⁄H   ›¥   I⁄H   ›   µ %p p ï   ì    ì   ∆   ÿ∫   ⁄H   ›7   :      :	   
+   :      :      :   µ  :   ∑   :   p ∆  ÿ∑  H   ⁄H   ›j   t ÿ° %`P∞ ,P#ˇˇˇÎPò e`Pë &****(
+)ˇˇˇlP(Ä  ™`Pï P$[P    H   U∏H                            ∫      µ  %   %K   ÿ° `Pö ?P    P  (˝Ô{P  ‰                        ¥   ⁄H   ›   ¥   ⁄H   ›µ p t ÿµ ñ8   ì   ∫  ⁄H   ›¥   I⁄H   ›	   µ %p p ï   ì    ì   ∆   ÿ∫   ⁄H
+   ›7   :      :      :      :      :   µ  :   ∑   :   p ∆  ÿ∑  H   ⁄H   ›j   t ÿ° `P† !P#ˇˇˇÏP4 `P∞ ,P#ˇˇˇÎPò e`Pë &****(
+)ˇˇˇlP(Ä  ™`Pï PD P    ®   Ü£
+®   c                         ¥   ⁄H   ›µ  t ÿµ     ñA   ì   ¥       p ⁄H   ›p  ⁄H   ›p  ⁄H   ›t  ÿ∫    t  ÿì   ° 	`P/P4 `Pì `P+P*P*P*P4`P/P †   öÛéõ†   f                           ∫   H   H   %   %µ  H   %∆   ÿ∫   ⁄H   ›∑   ∫   H   p ⁄H   ›j	   p ⁄H
+   ›j   t ÿ° `P©0`Pö P/PO P$YP  ò   „Ú»™ò   X                         ∫      K   ÿ∫      K   ÿ¥       p ⁄H   ›p  ⁄H   ›p  ⁄H	   ›t  ÿ∫    t  ÿ° `Pê0`Pê0`P+P*P*P*P4`P*P D   ¶¨qD                            ∫      µ  H   %K   ÿ° `Pô ;P ò   ^9sò   ]   $                     ∂  «   ÿ∂ «   ÿ∂ «   ÿ∂ «   ÿ∫   K   ÿ∫   K   ÿ∫   j   K   ÿ∫   j   K   ÿ°§ ,`P<`P<`Pê@ Ä   `Pê ?P ¨  ºΩA¨  #                7           ∫   H   H   %   %∆   ÿ¥   ⁄H   ›   p H   ∆  ÿ7	   ∫   H
+   :   ∫   H   :   ∑  :   ∆  ÿ∫   H      ò   ì   ÿ∫   H    ì   ñ   ì   ∑  ∫   H   K   ÿì   ∫   H      ò   ì   ÿ∫   H    ì   ñ   ì   ∑  ∫   H   K   ÿì   ∫   H      ò   ì!   ÿ∫   H    ì#   ñ   ì$   ∑  ∫   H   K   ÿì&   ∫   H   ñ   ì)   ∑     K   ÿï   ì*   ∑     K   ÿì+   ∫   H   ñ   ì.   ∑     K   ÿï   ì/   ∑     K   ÿì0   ∫   ⁄H   ›∑   ∑  ∫   H   p ⁄H   ›j   p ⁄H   ›j   t ÿ° `P†0 
+`Pë 	P-/`P%/ /> `P∂0`Pô0 `P∂0`Pô0 `P∂0`Pô0 `Pñ0`Pô@`Pî0 `Pñ0`Pô@`Pî0`Pû P/$P/DP$ZP    H   ’4f9H                            ∫   ⁄H   ›µ  H   t ÿ° `Pî P$P   D   ¶¨qD                            ∫      µ  H   %K   ÿ° `Pô ;P D    ]«ÕD                             ∫   ⁄H   ›   t ÿ° `Pë P$P  D  —K$D  ∑  $      	       )       ∂  «   ÿ∂ «   ÿ∂ «   ÿ∂ «   ÿ∫   ∫   ⁄H   ›   p K   ÿ∫   ∫   ⁄H   ›   p K   ÿ∫   ∫   ⁄H   ›   p K   ÿ∫   ⁄H   ›¥	   ⁄H
+   ›¥   ⁄H   ›   p p p ∆   ÿ   ∫   H   H   %   %∑   H   %«   ÿ∫   j   K   ÿ∫   ⁄H   ›t  ÿ∫   H   ño   ì   ∫   H   ∆  ÿ∑  H      K   ÿ∫   ⁄H   ›∫      %∑  p ⁄H   ›j   p ⁄H   ›j   t ÿï   ì&   ∫      K   ÿì'   ∫   j    K!   ÿ∫   j"   K#   ÿ°§ ,`Pñ $P9`Pñ #P9`Pñ &P9 	`P© 2P#ˇˇˇÌP#ˇˇˇÏP8 `P´0`Pê@`P,P4 `Pî $`P?`Pî0`Põ P/P? PN`Pï0`Pê@6`Pê EP  à   Ñ7fà   L                         ∫   H   ∆   ÿ∑   H      K   ÿ∫   ⁄H   ›∫   ∑   p ⁄H   ›j   t ÿ° `P?`Pî0`Pï P/PD	 GP       JAõ%   ‘                         ∫   ∫   ⁄H   ›µ  p K   ÿ∫   ∫   H   H   K   ÿ∫   ∫   H   H   K   ÿ∫   ∫   H   H   K   ÿ∫   ∫   H   H	   K
+   ÿ∫   ∫   H   H   K   ÿ∫   ∫   H   H   K   ÿ∫   ∫   H   H   K   ÿ° `Pî P9`Pö0`Pö0`Pö0`Pö0`Pö0`Pö0`Pö EP    d   ïW ód   3                         ∫   H   ∫   µ  H   K   K   ÿ∫      K   ÿ° `P¢0`Pê P    L   è„L                             ∫      µ  H   %   %K   ÿ° `Pü JP   4  GŸT44  B                s        ∫     K   ÿ∫     K   ÿ∫     K   ÿ7   ∆   ÿ∫  H   ∫  H   H   ñ   ì	   ∑   ∫  H   K   ÿì   ∫  H	   ∫  H   H
+   ñ   ì   ∑   ∫  H	   K
+   ÿì   ∫  H   ∫  H   H   ñ   ì   ∑   ∫  H   K   ÿì   ∫  ⁄H   ›∑   7   p óK   ì   ∫  ⁄H   ›∫  ∑   ∫  H   p ⁄H   ›j   p ⁄H   ›j   t ÿì$   7   ∆   ÿ∫  H   ∫  H   H   ñ   ì*   ∑   ∫  H   K   ÿì,   ∫  H   ∫  H   H   ñ   ì1   ∑   ∫  H   K   ÿì3   ∫  ⁄H   ›∑   7   p ò   ì8   ÿ∑   H   ì9   ñQ   ì:   ∫  ⁄H   ›∫     %∑   ∫  H   p ⁄H   ›j   p ⁄H   ›j   t ÿìB   ∫  ⁄H   ›∑   7   p ò   ìG   ÿ∑   H   ìH   ñQ   ìI   ∫  ⁄H   ›∫     %∑   ∫  H   p ⁄H   ›j    p ⁄H   ›j!   t ÿìQ   ∫  H"   ∫  H   H#   ñã   ìV   ∫  H"   ñ   ìX   $   ï   ìX   %   ìX   «   ÿ∫  ⁄H   ›∫  &   %∫   %7'   ∫  H   p ⁄H   ›j(   p ⁄H   ›j)   t ÿìb   ∫  H*   ∫  H   H+   ñã   ìg   ∫  H*   ñ   ìi   ,   ï   ìi   -   ìi   «   ÿ∫  ⁄H   ›∫  &   %∫   %7.   ∫  H   p ⁄H   ›j/   p ⁄H   ›j0   t ÿìs   ° `Pê0`Pê0`Pê0 `P: `P§0`Pô0 `P§0`Pô0 `P§0`Pô0 `Pï 	P-`Pü P/+PO P9 `P: `P§0`Pô0 `P§0`Pô0 `Pï 	Pß 2`P• P/2PO P9 `Pï 	Pß =`P• P/4PO P9 `P§ G`P≥0`P¨ P/0PO P9 `P§ C`P≥0`P¨ P/.PO P)hP    p   ŸŒC∞p   8                         ∫  ⁄H      %K   ÿ∫  ⁄H   ›t  ÿ∫     K   ÿ° `Pê7`P,P4`Pê P    T   *3ÖT   '                         ∫  ⁄H      µ  H   %   %%K   ÿ° `Pü'EP   x   ≤%x   B                         ∫  ⁄H      %K   ÿ∫  H   ∫  H   K   ÿ∫     K   ÿ° `Pê7`Pö0`Pê P    T   j{Å∑T   '                         ∫  ⁄H      µ  H   %   %%K   ÿ° `Pü'IP   x   ≤%x   B                         ∫  ⁄H      %K   ÿ∫  H   ∫  H   K   ÿ∫     K   ÿ° `Pê7`Pö0`Pê P    T   ”c@nT   '                         ∫  ⁄H      µ  H   %   %%K   ÿ° `Pü'TP   Ñ    ÷ÌÑ   N                  	       ∫  ⁄H      ∫   %   %%K   ÿ∫  H   ∫  H   K   ÿ∫     K   ÿ° `Pú7`Pö0`Pê P    `   göV`   3                         ∫  ⁄H      ∫   %   %µ  H   %   %%K   ÿ° `P´'KP   Ñ   ◊ß`Ñ   N                  	       ∫  ⁄H      ∫   %   %%K   ÿ∫  H   ∫  H   K   ÿ∫     K   ÿ° `Pú7`Pö0`Pê P    `   Zñ–5`   3                         ∫  ⁄H      ∫   %   %µ  H   %   %%K   ÿ° `P´'IP   @   ·Ëu@                            ∫   ⁄H   ›µ  t ÿ° 	`P/P$P 3ıÿ  `$     !     @  @$  #  "  %  &  '    `Ü         p  `)      `        ¿               p(    p  `<  =  ;    `É   -  .  /  1    @2  4  3  6  5  8  7    Õ  9  ≥  Â    p
+  `D  E  C  $     !  F  G  	  `  ?    O  @  É   -  .  /  1    @2  4  3  6  5  B  7    Õ  9  ≥  Â  
+  p  `M  ;  Ü     $     !  F  G    `N  >      `      L  ç j         p(    p  `              Ü       p  p*  	  p>    @I  7  H    pJ    `>   ç   `e  >      `S        T  U  V       @Y  X  [  Z  ’   \  Ü   ]  ^  _  P  a  `  b  Q  c  d        p(    p  `f  7     `P  Q    pR    p7     `n  K  X  r  Z  s  ’   t  v  u  x  w  ^  y  _  z    `    q    ¿       p  `K  ]  |  Ü       `}  >  ~      `;  Ñ  p  C  Ö    `  Ü  >  ~    `;  á  K  |  ]  C  Ö    `  à  >  ~    `;  ä  K  y  ^  C  Ö    `  ã  >  ~    `;  è  ê  K  w  x  C  Ö     `  ë  í  >  ~  !  `;  è  ñ  K  u  v  C  Ö  "  `  ë  í  >  ~    `Ü   ;        @r  K  X  s  Z  z  _  É    @d        p(    p  @|  ]  y  ^  	  @{    p  p
+  @â    p  pw  x  ç  é  /    @  p   pu  v  î  ï    @!  p"  p#  `>     `h  i  g  k  j  m  l  n  O  o            L  ç   pp      ]    ¿   {      p(    pÄ      pÅ  #  pó    `Q                	  
+      p8  O    pB    p   `  pò     ˇXÑå                z             † v              †             †
+       ô      †        ö      †       ô      † &      õ      † "      ú      † C      ù      † :   	   û      † j      ü      † \   
+   †      † f      †      † µ              † í       °      † ã      ¢      † é      ¢      † ≤      £      † V  $           † Õ      §      † º      •      † ’              † €              † #  1   ¶      † ‡      ß      † Ê      ß      † Î      ß      † Û      ß      † ¯      ß      †       ß      †   	   ß      †      ß      †   	   ß      †      ß      † T     ®      † ùH©¿                               Ä 
+   
+      
+      	          Ä º   
+  ¥   
+     q            ò  ˝  ê  ˝                  ©  É  °  É  
+   I            ı  }  Ì  }                  ì  ˚  ã  ˚     Ø            -  ˘  %  ˘                 ™  ˆ  ¢  ˆ     ú             A    A                Õ  >  ≈  >     g           ù  
+  ï  
+     Z            	  ≥	  	  ≥	     4            √	  
+  ª	  
+                Ä q
+  ô  i
+  ô     Œ            ‡
+  X  ÿ
+  X                  …  ˚  ¡  ˚  (   :              U    U  (   |            o  ó  g  ó  (   ‡           Ä ˙     Ú     (   k           ~  %  v  %  -                U  #  M  #  /   &            ∆  &  æ  &  :   -            6  è  .  è  ;   '          Ä 
+  ø    ø  >                L  ∫  D  ∫  H   h                 ¬    J   '            ß  7  ü  7  P   Ü            G  ü  ?  ü  R   '            5  ÿ  -  ÿ  S   ì            Ë  K  ‡  K  U   '              §    §  W   F            ¥    ¨    Y   '            √  T  ª  T  [   D            d  º  \  º  ]   '            ⁄     “     ^             5°›å-#ÎÔtŸ*Ë      f˙Q†f˙Q†GaEf˛œÓ   U    O^partitionKey=%28https%2Cbocal.org%29,:https://console.bocal.org/js/usersCtrl.min.js necko:classified 1 strongly-framed 1 security-info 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 request-method GET response-head HTTP/1.1 200 OK
+Server: nginx/1.10.2
+Date: Thu, 26 Sep 2024 17:10:14 GMT
+Content-Type: application/javascript
+Content-Length: 8220
+Last-Modified: Mon, 13 Nov 2023 14:59:40 GMT
+ETag: "655239dc-201c"
+Accept-Ranges: bytes
+Strict-Transport-Security: max-age=31536000
+ original-response-headers Server: nginx/1.10.2
+Date: Thu, 26 Sep 2024 17:10:14 GMT
+Content-Type: application/javascript
+Content-Length: 8220
+Connection: keep-alive
+Last-Modified: Mon, 13 Nov 2023 14:59:40 GMT
+ETag: "655239dc-201c"
+Accept-Ranges: bytes
+Strict-Transport-Security: max-age=31536000
+ ctid 2 uncompressed-len 0 net-response-time-onstart 7929 net-response-time-onstop 10586 alt-data 1;8220,javascript/moz-script-bytecode-20230929164800-8l alt-data-from-child 1   àü

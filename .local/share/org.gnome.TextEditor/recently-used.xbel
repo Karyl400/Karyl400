@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xbel version="1.0"
+      xmlns:bookmark="http://www.freedesktop.org/standards/desktop-bookmarks"
+      xmlns:mime="http://www.freedesktop.org/standards/shared-mime-info"
+>
+  <bookmark href="file:///home/karyl/wget-log.1" added="2024-09-24T07:51:42.956628Z" modified="2024-09-30T20:00:33.065723Z" visited="2024-09-30T20:01:40.143136+01">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2024-09-30T20:00:33.065720Z" count="37"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/karyl/wget-log" added="2024-09-24T08:10:22.849291Z" modified="2024-09-30T20:00:33.065734Z" visited="2024-09-30T20:01:40.149136+01">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2024-09-30T20:00:33.065734Z" count="35"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/karyl/delivery/task01/test02" added="2024-09-30T11:25:52.806275Z" modified="2024-09-30T20:00:33.065728Z" visited="2024-09-30T20:01:40.146044+01">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2024-09-30T20:00:33.065728Z" count="31"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/karyl/delivery/task01/test01" added="2024-09-30T13:21:00.605143Z" modified="2024-09-30T20:00:33.065730Z" visited="2024-09-30T20:01:40.142541+01">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2024-09-30T20:00:33.065729Z" count="20"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/karyl/delivery/task02/z" added="2024-09-30T14:17:00.131110Z" modified="2024-09-30T20:00:33.065737Z" visited="2024-09-30T20:01:40.146419+01">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2024-09-30T20:00:33.065736Z" count="7"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/karyl/delivery/task03/midLS" added="2024-09-30T15:35:23.746617Z" modified="2024-09-30T20:00:33.065726Z" visited="2024-09-30T20:01:40.148359+01">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2024-09-30T20:00:33.065725Z" count="5"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/karyl/delivery/task03/which%20" added="2024-09-30T15:39:40.344376Z" modified="2024-09-30T20:00:33.065732Z" visited="2024-09-30T20:01:40.149835+01">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2024-09-30T20:00:33.065732Z" count="4"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/karyl/B-CPE-100-COT-1-1-cpoolday01-karyl.soumaila/README.md" added="2024-09-30T20:00:33.065742Z" modified="2024-09-30T20:00:33.065745Z" visited="2024-09-30T21:00:29.490762+01">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2024-09-30T20:00:33.065743Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+</xbel>
