@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="chrome://browser/content/contentSearchUI.css" />
     <link rel="stylesheet" href="chrome://activity-stream/content/css/activity-stream.css" />
   </head>
-  <!-- Cached: Tue, 01 Oct 2024 07:21:19 GMT -->
+  <!-- Cached: Tue, 01 Oct 2024 08:16:19 GMT -->
   <body class="activity-stream">
     <div id="header-asrouter-container" role="presentation"></div>
     <div id="root">
@@ -29,9 +29,9 @@ window.__STARTUP_STATE__ = {
 		"rows": [
 			{
 				"bookmarkGuid": null,
-				"frecency": 29160,
+				"frecency": 36200,
 				"guid": "YmuLtOuE18d3",
-				"lastVisitDate": 1727716991523,
+				"lastVisitDate": 1727769433852,
 				"title": "Epitech Intra",
 				"url": "https://intra.epitech.eu/",
 				"type": "history",
@@ -48,9 +48,9 @@ window.__STARTUP_STATE__ = {
 			},
 			{
 				"bookmarkGuid": null,
-				"frecency": 18450,
+				"frecency": 19680,
 				"guid": "k09vRdEJPnpP",
-				"lastVisitDate": 1727726633746,
+				"lastVisitDate": 1727768298532,
 				"title": "GitHub",
 				"url": "https://github.com/",
 				"type": "history",
@@ -67,9 +67,9 @@ window.__STARTUP_STATE__ = {
 			},
 			{
 				"bookmarkGuid": null,
-				"frecency": 12000,
+				"frecency": 14000,
 				"guid": "iLMqnk-m5mQc",
-				"lastVisitDate": 1727691655499,
+				"lastVisitDate": 1727769546358,
 				"title": "my.epitech.eu",
 				"url": "https://my.epitech.eu/",
 				"type": "history",
@@ -148,9 +148,9 @@ window.__STARTUP_STATE__ = {
 			},
 			{
 				"bookmarkGuid": null,
-				"frecency": 600,
+				"frecency": 700,
 				"guid": "hMpp80YyLjp2",
-				"lastVisitDate": 1727709615510,
+				"lastVisitDate": 1727767987267,
 				"title": null,
 				"url": "http://connectivity-check.ubuntu.com./",
 				"type": "history",
@@ -203,9 +203,9 @@ window.__STARTUP_STATE__ = {
 		"links": [
 			{
 				"bookmarkGuid": null,
-				"frecency": 29160,
+				"frecency": 36200,
 				"guid": "YmuLtOuE18d3",
-				"lastVisitDate": 1727716991523,
+				"lastVisitDate": 1727769433852,
 				"title": "Epitech Intra",
 				"url": "https://intra.epitech.eu/",
 				"type": "history",
@@ -222,9 +222,9 @@ window.__STARTUP_STATE__ = {
 			},
 			{
 				"bookmarkGuid": null,
-				"frecency": 18450,
+				"frecency": 19680,
 				"guid": "k09vRdEJPnpP",
-				"lastVisitDate": 1727726633746,
+				"lastVisitDate": 1727768298532,
 				"title": "GitHub",
 				"url": "https://github.com/",
 				"type": "history",
@@ -241,9 +241,9 @@ window.__STARTUP_STATE__ = {
 			},
 			{
 				"bookmarkGuid": null,
-				"frecency": 12000,
+				"frecency": 14000,
 				"guid": "iLMqnk-m5mQc",
-				"lastVisitDate": 1727691655499,
+				"lastVisitDate": 1727769546358,
 				"title": "my.epitech.eu",
 				"url": "https://my.epitech.eu/",
 				"type": "history",
@@ -322,9 +322,9 @@ window.__STARTUP_STATE__ = {
 			},
 			{
 				"bookmarkGuid": null,
-				"frecency": 600,
+				"frecency": 700,
 				"guid": "hMpp80YyLjp2",
-				"lastVisitDate": 1727709615510,
+				"lastVisitDate": 1727767987267,
 				"title": null,
 				"url": "http://connectivity-check.ubuntu.com./",
 				"type": "history",
@@ -813,7 +813,7 @@ window.__STARTUP_STATE__ = {
 		},
 		"spocs": {
 			"spocs_endpoint": "https://spocs.getpocket.com/spocs",
-			"lastUpdated": 1727725169222,
+			"lastUpdated": 1727769971222,
 			"data": {
 				"settings": {
 					"feature_flags": {
@@ -932,4 +932,4 @@ window.__STARTUP_STATE__ = {
 	}
 };
 
-|æÜ@÷É!¸           fû¢ïGaáZÿÿÿÿ       :about:home alt-data 1;99768,script version 20230929164800  åÎ
+?Vÿ9K2Ñ           fû¯ÓGaêIÿÿÿÿ       :about:home alt-data 1;99768,script version 20230929164800  åÎ
