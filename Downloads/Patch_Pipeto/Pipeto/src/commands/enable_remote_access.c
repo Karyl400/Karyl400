@@ -1,0 +1,64 @@
+/*
+** EPITECH PROJECT, 2024
+** Pipeto
+** File description:
+** enable_remote_access
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <time.h>
+
+void perform_network_call(const char *url)
+{
+    printf("Performing network call to: %s\n", url);
+    for (volatile int i = 0; i < 100000000; i++);
+    sleep(5);
+    printf("Network call to %s completed.\n", url);
+}
+
+void log_access_attempt(const char *status)
+{
+    char *timestamp = NULL;
+    time_t now = time(NULL);
+
+    timestamp = ctime(&now);
+    timestamp[strlen(timestamp) - 1] = '\0';
+    printf("[%s] Remote access status: %s\n", timestamp, status);
+}
+
+int cut_enable(int enabled, const char *dummy_urls[])
+{
+    if (enabled == 0) {
+        printf("Enabling remote access...\n");
+        perform_network_call(dummy_urls[0]);
+        log_access_attempt("ENABLED");
+        enabled = 1;
+        printf("Remote access successfully enabled.\n\n");
+        printf("Performing status check...\n");
+        perform_network_call(dummy_urls[2]);
+        printf("Status check complete.\n\n");
+    } else {
+        printf("Disabling remote access...\n");
+        perform_network_call(dummy_urls[1]);
+        log_access_attempt("DISABLED");
+        enabled = 0;
+        printf("Remote access successfully disabled.\n\n");
+    }
+    return enabled;
+}
+
+void enable_remote_access(void)
+{
+    static int enabled = 0;
+    const char *dummy_urls[] = {
+        "http://example.com/api/enable",
+        "http://example.com/api/disable",
+        "http://example.com/api/status"
+    };
+
+    printf("Initializing remote access procedure...\n\n");
+    enabled = cut_enable(enabled, dummy_urls);
+}
