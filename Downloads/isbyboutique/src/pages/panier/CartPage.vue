@@ -166,7 +166,7 @@ const applyPromo = () => {
 };
 
 const checkout = () => {
-    toast.success('Redirection vers le paiement...');
+    router.push('/order');
 };
 
 const goBack = () => {
