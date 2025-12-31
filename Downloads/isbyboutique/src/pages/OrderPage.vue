@@ -94,7 +94,11 @@
       const response = await fetch("http://localhost:3001/send-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form.value)
+        body: JSON.stringify({
+          ...form.value,
+          cart: cartStore.cart,
+          totalPrice: cartStore.totalPrice
+        })
       });
   
       if (!response.ok) throw new Error("Erreur serveur");
